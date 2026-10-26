@@ -1,0 +1,812 @@
+/* ============================================================
+   Layout C — "Card Editorial"
+   Brand colours only.
+   Shorter hero, floating meta card, all skills visible,
+   alternating full-bleed sections with large section numbers.
+   ============================================================ */
+
+:root {
+  --c-navy: #0F2D52;
+  --c-blue: #1A6FA0;
+  --c-teal: #4DB8E8;
+  --c-green: #00C2A8;
+  --c-off: #F7F9FC;
+  --c-border: #E4EAF0;
+  --c-text: #2C3E50;
+  --c-muted: #6B7F96;
+  --c-white: #ffffff;
+  --c-max: clamp(1280px, 88vw, 3200px);
+  --c-gutter: clamp(20px, 4vw, 100px);
+  --c-pad: clamp(56px, 6vw, 130px);
+}
+
+.lc *,
+.lc *::before,
+.lc *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.lc img {
+  display: block;
+  max-width: 100%;
+}
+
+.lc ul {
+  list-style: none;
+}
+
+.lc a {
+  text-decoration: none;
+}
+
+.lc {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--c-text);
+  background: var(--c-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+.lc-inner {
+  max-width: var(--c-max);
+  margin: 0 auto;
+  padding: 0 var(--c-gutter);
+}
+
+/* ── Hero: 100vw cover, title at bottom ─────────────────── */
+.lc-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(500px, 70vh, 900px);
+  background: var(--c-navy);
+  overflow: hidden;
+}
+
+.lc-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  opacity: 0.85;
+  /* clearly visible, not washed out */
+}
+
+.lc-hero-scrim {
+  position: absolute;
+  inset: 0;
+  /* transparent in the middle so image shows,
+     solid only at the bottom where title sits */
+  background: linear-gradient(to bottom,
+      rgba(10, 22, 40, 0.20) 0%,
+      rgba(10, 22, 40, 0.10) 40%,
+      rgba(10, 22, 40, 0.65) 75%,
+      rgba(10, 22, 40, 0.92) 100%);
+}
+
+.lc-hero-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  /* push title to bottom so image stays visible */
+  text-align: center;
+  padding: 0 var(--c-gutter) clamp(40px, 5vh, 72px);
+}
+
+.lc-hero-cat {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--c-teal);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.lc-hero-title {
+  font-size: clamp(32px, 5vw, 92px);
+  font-weight: 800;
+  color: var(--c-white);
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  max-width: clamp(500px, 65vw, 1200px);
+}
+
+/* ── Floating meta card — overlaps hero bottom ───────────── */
+.lc-meta-wrap {
+  padding: 0 var(--c-gutter);
+  max-width: calc(var(--c-max) + var(--c-gutter) * 2);
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+  margin-top: -40px;
+  margin-bottom: 0;
+}
+
+.lc-meta-card {
+  background: var(--c-white);
+  border-radius: 14px;
+  box-shadow: 0 8px 48px rgba(15, 45, 82, 0.18);
+  border: 1px solid var(--c-border);
+  border-top: 4px solid var(--c-teal);
+  overflow: hidden;
+}
+
+.lc-amenities-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  border-bottom: 1px solid var(--c-border);
+}
+
+.lc-amenity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-right: 1px solid var(--c-border);
+  min-width: 0;
+}
+
+.lc-amenity:last-child {
+  border-right: none;
+}
+
+.lc-amenity-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.lc-amenity-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--c-muted);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+  white-space: nowrap;
+}
+
+.lc-amenity-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lc-pillars-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-navy);
+  flex-wrap: wrap;
+}
+
+.lc-pillar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px clamp(20px, 2.5vw, 40px);
+  color: rgba(255, 255, 255, 0.65);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lc-pillar:last-child {
+  border-right: none;
+}
+
+.lc-pillar i {
+  font-size: 15px;
+  color: var(--c-teal);
+}
+
+.lc-pillar span {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── Shared type ─────────────────────────────────────────── */
+.lc-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-teal);
+  margin-bottom: 10px;
+}
+
+.lc-heading {
+  font-size: clamp(22px, 2.2vw, 40px);
+  font-weight: 800;
+  color: var(--c-navy);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(14px, 1.2vw, 24px);
+}
+
+.lc-body {
+  font-size: clamp(15px, 1vw, 18px);
+  line-height: 1.8;
+  color: var(--c-text);
+  margin-bottom: 14px;
+  max-width: 72ch;
+}
+
+/* ── About: 2/3 text + 1/3 objectives card ──────────────── */
+.lc-about {
+  padding: 50px 0 0;
+  background: var(--c-white);
+}
+
+.lc-about-grid {
+  display: grid;
+  grid-template-columns: 1fr clamp(280px, 28vw, 420px);
+  gap: clamp(40px, 4vw, 80px);
+  align-items: start;
+}
+
+/* right: objectives card only — no image here */
+.lc-objectives-card {
+  background: var(--c-navy);
+  border-radius: 12px;
+  overflow: hidden;
+  position: sticky;
+  top: 24px;
+}
+
+.lc-objectives-card-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.lc-objectives-card-header .lc-label {
+  color: var(--c-teal);
+  margin-bottom: 4px;
+}
+
+.lc-objectives-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--c-white);
+}
+
+.lc-objectives-list {
+  padding: 16px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lc-objectives-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: clamp(13px, 0.9vw, 15px);
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.55;
+}
+
+.lc-objectives-list li i {
+  color: var(--c-green);
+  font-size: 14px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* Cinematic image strip between sections */
+.lc-image-strip {
+  width: 100%;
+  max-width: clamp(680px, 70vw, 1100px);
+  margin: clamp(40px, 4vw, 80px) auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 48px rgba(15, 45, 82, 0.14);
+  border: 1px solid var(--c-border);
+}
+
+.lc-image-strip img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lc-references {
+  margin-top: 28px;
+  padding: 16px 20px;
+  background: var(--c-off);
+  border-radius: 8px;
+  border-left: 3px solid var(--c-teal);
+}
+
+.lc-ref-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--c-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.lc-references li {
+  font-size: 13px;
+  color: var(--c-muted);
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+
+/* ── Customize ───────────────────────────────────────────── */
+.lc-customize {
+  background: var(--c-off);
+  padding: var(--c-pad) 0;
+  border-top: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.lc-customize-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 5vw, 96px);
+  align-items: center;
+}
+
+.lc-customize-img {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(15, 45, 82, 0.10);
+}
+
+.lc-customize-img img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.lc-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+
+.lc-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: clamp(14px, 0.95vw, 17px);
+  color: var(--c-text);
+  line-height: 1.55;
+}
+
+.lc-check-list li i {
+  color: var(--c-green);
+  font-size: 15px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.lc-footnote {
+  font-size: 12px;
+  color: var(--c-muted);
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* ── Features ────────────────────────────────────────────── */
+.lc-features {
+  padding: clamp(36px, 3.5vw, 72px) 0;
+  background: var(--c-white);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.lc-features-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 2vw, 48px);
+  justify-content: center;
+}
+
+.lc-feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  width: clamp(80px, 7vw, 120px);
+}
+
+.lc-feature-item img {
+  width: clamp(38px, 3.2vw, 60px);
+  height: clamp(38px, 3.2vw, 60px);
+  object-fit: contain;
+}
+
+.lc-feature-item span {
+  font-size: clamp(11px, 0.75vw, 13px);
+  font-weight: 600;
+  color: var(--c-navy);
+  line-height: 1.4;
+}
+
+/* ── Skills: grid driven by data-count ──────────────────── */
+.lc-skills {
+  padding: var(--c-pad) 0;
+  background: var(--c-navy);
+}
+
+.lc-skills-header {
+  text-align: center;
+  margin-bottom: clamp(32px, 3vw, 56px);
+}
+
+.lc-skills-header .lc-heading {
+  color: var(--c-white);
+  margin-bottom: 0;
+}
+
+.lc-skills-header .lc-label {
+  color: var(--c-teal);
+}
+
+/*
+  1 card  → full width
+  2 cards → 50 / 50
+  3 cards → 33 / 33 / 33
+  4+      → 2 × 2
+*/
+.lc-skills-grid {
+  display: grid;
+  gap: clamp(16px, 1.5vw, 28px);
+  grid-template-columns: repeat(2, 1fr);
+  /* default */
+}
+
+.lc-skills-grid[data-count="1"] {
+  grid-template-columns: 1fr;
+}
+
+.lc-skills-grid[data-count="2"] {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.lc-skills-grid[data-count="3"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* 4+ stays 2×2 */
+
+@media (max-width: 900px) {
+
+  .lc-skills-grid,
+  .lc-skills-grid[data-count="3"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+
+  .lc-skills-grid,
+  .lc-skills-grid[data-count="2"],
+  .lc-skills-grid[data-count="3"],
+  .lc-skills-grid[data-count="4"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lc-skill-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.2s;
+}
+
+.lc-skill-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.lc-skill-card-img {
+  height: clamp(140px, 14vw, 240px);
+  overflow: hidden;
+}
+
+.lc-skill-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lc-skill-card-body {
+  padding: clamp(18px, 1.6vw, 28px);
+  flex: 1;
+  border-top: 2px solid var(--c-teal);
+}
+
+.lc-skill-card-title {
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 800;
+  color: var(--c-white);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.lc-skill-card-desc {
+  font-size: clamp(13px, 0.88vw, 15px);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ── Training: full-bleed alternating with section numbers ── */
+.lc-training {
+  background: var(--c-white);
+  padding: 0;
+  border-top: 1px solid var(--c-border);
+}
+
+.lc-section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: clamp(380px, 35vw, 640px);
+}
+
+.lc-section-copy {
+  padding: clamp(48px, 5vw, 96px) clamp(32px, 6%, 10%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+/* large section number */
+.lc-section-num {
+  font-size: clamp(80px, 8vw, 160px);
+  font-weight: 900;
+  color: var(--c-off);
+  line-height: 1;
+  position: absolute;
+  top: clamp(24px, 3vw, 48px);
+  left: clamp(32px, 6%, 80px);
+  z-index: 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lc-section-copy-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.lc-section-img {
+  overflow: hidden;
+}
+
+.lc-section-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Assessment: dark, image first */
+.lc-assessment {
+  background: var(--c-navy);
+  padding: 0;
+}
+
+.lc-assessment .lc-section-copy {
+  background: var(--c-navy);
+}
+
+.lc-assessment .lc-section-num {
+  color: rgba(255, 255, 255, 0.04);
+}
+
+.lc-assessment .lc-heading {
+  color: var(--c-white);
+}
+
+.lc-assessment .lc-label {
+  color: var(--c-teal);
+}
+
+.lc-assessment .lc-body {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.lc-arrow-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.lc-arrow-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(13px, 0.95vw, 17px);
+  line-height: 1.5;
+}
+
+.lc-arrow-list li i {
+  font-size: 15px;
+  color: var(--c-teal);
+  flex-shrink: 0;
+}
+
+.lc-training .lc-arrow-list li {
+  color: var(--c-text);
+}
+
+.lc-assessment .lc-arrow-list li {
+  color: rgba(255, 255, 255, 0.80);
+}
+
+/* ── CTA ─────────────────────────────────────────────────── */
+.lc-cta {
+  padding: var(--c-pad) 0;
+  background: var(--c-off);
+  text-align: center;
+  border-top: 1px solid var(--c-border);
+}
+
+.lc-cta .lc-heading {
+  margin-bottom: 12px;
+}
+
+.lc-cta-sub {
+  font-size: clamp(15px, 1vw, 18px);
+  color: var(--c-muted);
+  margin-bottom: clamp(28px, 2.5vw, 44px);
+}
+
+.lc-cta-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.lc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(12px, 1vw, 16px) clamp(24px, 2.2vw, 40px);
+  border-radius: 6px;
+  font-size: clamp(14px, 0.9vw, 16px);
+  font-weight: 700;
+  background: var(--c-navy);
+  color: var(--c-white);
+  border: 2px solid var(--c-navy);
+  transition: background 0.2s;
+}
+
+.lc-btn-primary:hover {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+}
+
+.lc-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(12px, 1vw, 16px) clamp(24px, 2.2vw, 40px);
+  border-radius: 6px;
+  font-size: clamp(14px, 0.9vw, 16px);
+  font-weight: 700;
+  background: transparent;
+  color: var(--c-navy);
+  border: 2px solid var(--c-border);
+  transition: border-color 0.2s;
+}
+
+.lc-btn-ghost:hover {
+  border-color: var(--c-navy);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .lc-about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lc-objectives-card {
+    position: static;
+  }
+
+  .lc-customize-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lc-customize-img {
+    order: -1;
+  }
+
+  .lc-skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lc-section-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lc-section-num {
+    display: none;
+  }
+
+  .lc-assessment .lc-section-img {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .lc-hero {
+    height: clamp(360px, 55vh, 520px);
+  }
+
+  .lc-meta-wrap {
+    margin-top: -24px;
+    padding: 0 16px;
+  }
+
+  .lc-amenities-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lc-amenity:nth-child(even) {
+    border-right: none;
+  }
+
+  .lc-skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .lc-hero {
+    height: clamp(300px, 60vh, 440px);
+  }
+
+  .lc-amenities-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lc-amenity {
+    border-right: none;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .lc-amenity:nth-child(odd) {
+    border-right: 1px solid var(--c-border);
+  }
+
+  .lc-cta-btns {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lc-btn-primary,
+  .lc-btn-ghost {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-skill-card {
+    transition: none;
+  }
+}

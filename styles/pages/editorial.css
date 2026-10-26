@@ -1,0 +1,243 @@
+/* ============================================================
+   MedVR Education - Editorial / long-form content pages
+   styles/pages/editorial.css
+   Used by:
+     /virtual-reality-medical-simulation
+     /clinical-simulations-in-vr
+     /why-train-with-vr-simulations
+   Design tokens from global.css:
+   --navy #0F2D52 | --blue #6EC1E4 | --green #61CE70
+   min font-size: 16px everywhere
+   ============================================================ */
+
+/* ─── HERO ───────────────────────────────────────────────── */
+
+.el-hero {
+  background: var(--gray-50, #fafafa);
+  border-bottom: 1px solid var(--gray-200, #e8e8ec);
+  padding: 22px 24px 0;
+}
+
+.el-hero-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.el-hero-title {
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 700;
+  color: var(--navy, #0F2D52);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.el-hero-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 40px;
+  background: var(--gray-200, #e8e8ec);
+}
+
+.el-hero-img {
+  object-fit: cover;
+}
+
+
+.el-hero-intro p {
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--gray-700, #343A40);
+  margin-bottom: 20px;
+}
+
+/* ─── ARTICLE ────────────────────────────────────────────── */
+
+.el-article {
+  padding: 44px 24px 46px;
+  background: var(--white, #fff);
+}
+
+.el-article-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ─── SECTIONS ───────────────────────────────────────────── */
+
+.el-section {
+  margin-bottom: 14px;
+  overflow: hidden; /* clearfix for floated images */
+}
+
+.el-section:last-child {
+  margin-bottom: 0;
+}
+
+.el-h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--navy, #0F2D52);
+  line-height: 1.25;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--blue, #6EC1E4);
+}
+
+.el-h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy, #0F2D52);
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.el-p {
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--gray-700, #343A40);
+  margin-bottom: 15px;
+}
+
+/* ─── SECTION IMAGES (float left/right) ─────────────────── */
+
+.el-section-img-wrap {
+  position: relative;
+  width: 420px;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: var(--gray-100, #f4f4f6);
+  flex-shrink: 0;
+}
+
+.el-section-img-wrap.el-section-img--left {
+  float: left;
+  margin-right: 36px;
+}
+
+.el-section-img-wrap.el-section-img--right {
+  float: right;
+  margin-left: 36px;
+}
+
+.el-section-img {
+  object-fit: cover;
+}
+
+/* Clearfix after each section */
+.el-section::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* ─── SUB-BLOCKS ─────────────────────────────────────────── */
+
+.el-block {
+  margin-bottom: 5px;
+}
+
+.el-block:last-child {
+  margin-bottom: 0;
+}
+
+.el-block-h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy, #0F2D52);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.el-block-h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy, #0F2D52);
+  margin-bottom: 6px;
+}
+
+/* ─── BULLETS ────────────────────────────────────────────── */
+
+.el-bullets {
+  list-style: none;
+  margin: 0 0 5px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.el-bullets li {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--gray-700, #343A40);
+  padding-left: 24px;
+  position: relative;
+}
+
+.el-bullets li::before {
+  content: '●';
+  position: absolute;
+  left: 0;
+  color: var(--blue, #6EC1E4);
+  font-size: 10px;
+  top: 7px;
+}
+
+/* ─── FOOTER LINKS ───────────────────────────────────────── */
+
+.el-footer-links {
+  background: var(--navy, #0F2D52);
+  padding: 32px 24px;
+}
+
+.el-footer-links-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.el-footer-link {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255,255,255,.75);
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.2);
+  transition: background .2s, color .2s;
+}
+
+.el-footer-link:hover {
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .el-hero { padding: 48px 20px 0; }
+  .el-hero-title { font-size: 28px; }
+  .el-hero-intro p { font-size: 17px; }
+
+  .el-article { padding: 40px 20px 64px; }
+
+  .el-section-img-wrap {
+    float: none !important;
+    width: 100%;
+    margin: 0 0 24px 0 !important;
+    aspect-ratio: 16 / 9;
+  }
+
+  .el-h2 { font-size: 26px; }
+  .el-h3 { font-size: 21px; }
+  .el-p, .el-bullets li { font-size: 17px; }
+}

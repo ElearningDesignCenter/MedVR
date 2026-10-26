@@ -1,0 +1,562 @@
+/* ============================================================
+   MedVR Education - About Us page styles
+   styles/pages/about.css
+   Tokens: --navy #0F2D52 | --blue #6EC1E4 | --green #61CE70
+   Font: Nunito Sans via --font-sans | min 16px everywhere
+   ============================================================ */
+
+/* ─── HERO ───────────────────────────────────────────────── */
+
+.ab-hero {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ab-hero-img-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.ab-hero-img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.ab-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(10, 18, 64, 0.88) 0%,
+    rgba(15, 45, 82, 0.72) 55%,
+    rgba(10, 18, 64, 0.45) 100%
+  );
+}
+
+.ab-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-w, 1400px);
+  margin: 0 auto;
+  width: 100%;
+  padding: 96px 24px;
+}
+
+.ab-hero-eyebrow {
+  display: inline-block;
+  background: rgba(110, 193, 228, 0.15);
+  border: 1px solid rgba(110, 193, 228, 0.3);
+  color: var(--teal-400);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.ab-hero-title {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.ab-hero-sub {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.65;
+  margin-bottom: 32px;
+  max-width: 520px;
+}
+
+.ab-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue, #6ec1e4);
+  color: var(--navy, #0f2d52);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.ab-hero-cta:hover {
+  background: #85cfe8;
+  transform: translateY(-1px);
+}
+
+/* ─── MISSION STRIP ──────────────────────────────────────── */
+
+.ab-mission {
+  background: var(--navy, #0f2d52);
+  padding: 10px 14px;
+}
+
+.ab-mission-inner {
+  max-width: var(--max-w, 1400px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.ab-mission-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 48px;
+}
+
+.ab-mission-stat-value {
+  font-size: 40px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ab-mission-stat-label {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+.ab-mission-divider {
+  width: 1px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+/* ─── SECTION HEADER (shared) ────────────────────────────── */
+
+.ab-section-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.ab-eyebrow {
+  display: inline-block;
+  background: var(--blue-lt, #eaf5fb);
+  color: var(--navy, #0f2d52);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.ab-eyebrow--light {
+  background: rgba(110, 193, 228, 0.15);
+  border: 1px solid rgba(110, 193, 228, 0.3);
+  color: var(--teal-400);
+}
+
+.ab-section-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--navy, #0f2d52);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.ab-section-title--light {
+  color: #fff;
+}
+
+.ab-section-sub {
+  font-size: 18px;
+  color: var(--text-mute, #5a6472);
+  line-height: 1.6;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ─── TEAM GRID ──────────────────────────────────────────── */
+
+.ab-team {
+  padding: 36px 24px;
+  background: var(--gray-50, #fafafa);
+}
+
+.ab-team-inner {
+  max-width: var(--max-w, 1400px);
+  margin: 0 auto;
+}
+
+.tg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.tg-card {
+  background: var(--white, #fff);
+  border: 1px solid var(--gray-200, #e8e8ec);
+  border-radius: 14px;
+  padding: 24px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+  text-align: center;
+}
+
+.tg-card:hover {
+  box-shadow: 0 8px 28px rgba(15, 45, 82, 0.12);
+  transform: translateY(-4px);
+  border-color: var(--blue, #6ec1e4);
+}
+
+.tg-img-wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--gray-100, #f4f4f6);
+  border: 3px solid var(--blue-lt, #eaf5fb);
+  flex-shrink: 0;
+}
+
+.tg-img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.tg-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tg-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy, #0f2d52);
+  line-height: 1.3;
+}
+
+.tg-title {
+  font-size: 16px;
+  color: var(--text-mute, #5a6472);
+  line-height: 1.4;
+}
+
+/* ─── TEAM MODAL ─────────────────────────────────────────── */
+
+.tg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 40, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.tg-modal {
+  background: var(--white, #fff);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 640px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 24px 80px rgba(10, 18, 40, 0.3);
+}
+
+.tg-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gray-100, #f4f4f6);
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-600, #54595f);
+  transition: background 0.15s;
+  font-family: var(--font-sans, 'Nunito Sans', sans-serif);
+}
+
+.tg-modal-close:hover {
+  background: var(--gray-200, #e8e8ec);
+}
+
+.tg-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--gray-100, #f4f4f6);
+}
+
+.tg-modal-img-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--gray-100, #f4f4f6);
+  border: 3px solid var(--blue, #6ec1e4);
+}
+
+.tg-modal-img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.tg-modal-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--navy, #0f2d52);
+  margin-bottom: 4px;
+}
+
+.tg-modal-title {
+  font-size: 16px;
+  color: var(--text-mute, #5a6472);
+  line-height: 1.4;
+}
+
+.tg-modal-bio p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--gray-700, #343a40);
+  margin-bottom: 16px;
+}
+
+.tg-modal-bio p:last-child {
+  margin-bottom: 0;
+}
+
+.tg-modal-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--gray-100, #f4f4f6);
+}
+
+.tg-modal-nav-btn {
+  font-family: var(--font-sans, 'Nunito Sans', sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy, #0f2d52);
+  background: var(--gray-50, #fafafa);
+  border: 1.5px solid var(--gray-200, #e8e8ec);
+  border-radius: 8px;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.tg-modal-nav-btn:hover {
+  background: var(--blue-lt, #eaf5fb);
+  border-color: var(--blue, #6ec1e4);
+}
+
+/* ─── BELIEFS ────────────────────────────────────────────── */
+
+.ab-beliefs {
+  padding: 96px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ab-beliefs-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.ab-beliefs-overlay {
+  position: absolute;
+  inset: 0;
+  background: #12183bed;
+  z-index: 1;
+}
+
+.ab-beliefs-inner {
+  max-width: var(--max-w, 1400px);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.ab-beliefs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.ab-belief-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 36px 28px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.ab-belief-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(110, 193, 228, 0.3);
+}
+
+.ab-belief-icon {
+  font-size: 36px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.ab-belief-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.ab-belief-body {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.65;
+}
+
+/* ─── CTA BAND ───────────────────────────────────────────── */
+
+.ab-cta-band {
+  padding: 30px 24px;
+  background: var(--gray-50, #fafafa);
+  border-top: 1px solid var(--gray-200, #e8e8ec);
+}
+
+.ab-cta-band-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ab-cta-band-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--navy, #0f2d52);
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.ab-cta-band-sub {
+  font-size: 18px;
+  color: var(--text-mute, #5a6472);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.ab-cta-band-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy, #0f2d52);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 16px 36px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.ab-cta-band-btn:hover {
+  background: #0d2645;
+  transform: translateY(-1px);
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .ab-beliefs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .ab-hero {
+    min-height: 480px;
+  }
+
+  .ab-hero-title {
+    font-size: 32px;
+  }
+
+  .ab-hero-sub {
+    font-size: 17px;
+  }
+
+  .ab-mission-inner {
+    gap: 0;
+  }
+
+  .ab-mission-stat {
+    padding: 12px 24px;
+  }
+
+  .ab-mission-divider {
+    height: 1px;
+    width: 60px;
+  }
+
+  .ab-team,
+  .ab-beliefs {
+    padding: 64px 20px;
+  }
+
+  .ab-section-title {
+    font-size: 28px;
+  }
+
+  .tg-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+  }
+
+  .ab-beliefs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-modal {
+    padding: 28px 20px;
+  }
+
+  .ab-cta-band-title {
+    font-size: 26px;
+  }
+}
