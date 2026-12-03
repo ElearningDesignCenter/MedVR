@@ -31,6 +31,15 @@ const [currentPage, setCurrentPage] = useState(() => {
   // Use real counts if passed, otherwise fall back to static
   const sidebarCategories = categoriesWithCounts || categories;
 
+  // Helper: get display label for a category id
+  const getCategoryLabel = (categoryId) => {
+    if (!categoryId) return '';
+    const found = sidebarCategories.find((c) => c.id === categoryId);
+    if (found) return found.label;
+    // Fallback: capitalise each word of the id
+    return categoryId.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  };
+
   const fetchScenarios = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -79,10 +88,10 @@ const prevFilters = useRef({ activeCategory, difficulty, search });
 useEffect(() => {
   const qs = buildQueryString(activeCategory, difficulty, search, currentPage);
   const url = qs ? `/simulation-library?${qs}` : '/simulation-library';
-  
+
   const prev = prevFilters.current;
   const categoryChanged = prev.activeCategory !== activeCategory;
-  
+
   if (categoryChanged) {
     router.push(url, { scroll: false });
   } else {
@@ -102,6 +111,7 @@ useEffect(() => {
   setSearch(q);
   setCurrentPage(page);
 }, [searchParams]);
+
   const changePage = (page) => {
     if (page < 1 || page > totalPages || page === currentPage) return;
     setCurrentPage(page);
@@ -249,7 +259,8 @@ const getPageHref = (page) => {
                     )}
                   </div>
                   <div className="sc-header">
-                    <span className="sc-tag">{s.tag}</span>
+                    {/* Show the scenario's own category name instead of the tag field */}
+                    <span className="sc-tag">{getCategoryLabel(s.category)}</span>
                     {s.badge && <span className="sc-badge">{s.badge}</span>}
                   </div>
                   <div className="sc-body">
