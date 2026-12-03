@@ -11,13 +11,15 @@ import HrsVideo from '@/components/home/HrsVideo';
 import MixedReality from '@/components/home/MixedReality';
 import Categories from '@/components/home/Categories';
 import CtaBand from '@/components/ui/CtaBand';
+import { pageMetadata } from '@/lib/seo';
 import '@/styles/pages/home.css';
 
-export const metadata = {
-  title: "XR in healthcare | XR Healthcare Nursing Training Solutions",
+export const metadata = pageMetadata({
+  title: 'XR in healthcare | XR Healthcare Nursing Training Solutions',
   description:
     "MedVR Education's off-the-shelf and customized XR healthcare training solutions are designed to provide quality Nursing training in the field of healthcare.",
-};
+  path: '/',
+});
 
 export default function HomePage() {
   return (

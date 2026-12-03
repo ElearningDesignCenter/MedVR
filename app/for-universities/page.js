@@ -15,13 +15,17 @@ import Testimonials from '@/components/home/Testimonials';
 import Stats from '@/components/home/Stats';
 import FaqAccordion from '@/components/for-universities/FaqAccordion';
 import CtaBand from '@/components/ui/CtaBand';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import '@/styles/pages/for-universities.css';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'For Universities | VR Simulation for Nursing & Health Sciences',
   description:
     '250+ NCLEX-aligned VR simulations for nursing programs. Integrates with Canvas, Blackboard, Moodle. AI-scored debriefs. Trusted by 50+ institutions.',
-};
+  path: '/for-universities',
+  image: '/for-universities1.webp',
+});
 
 /* ─────────────────────────────────────────────────────────────
    HERO
@@ -209,9 +213,6 @@ function Accreditation() {
                 </li>
               ))}
             </ul>
-            <Link href={accreditationData.link.href} className="link-more">
-              {accreditationData.link.label} <i className="fa-solid fa-arrow-right" />
-            </Link>
           </div>
 
           <div className="reveal from-r">
@@ -271,9 +272,6 @@ function Accreditation() {
    ASSESSMENT
    ───────────────────────────────────────────────────────────── */
 function Assessment() {
-  const report = assessmentData.sampleReport;
-  const colorMap = { green: 'var(--green)', blue: 'var(--blue)', amber: '#e0a020' };
-
   return (
     <section className="section">
       <div className="inner">
@@ -289,70 +287,14 @@ function Assessment() {
                 </li>
               ))}
             </ul>
-            <Link href={assessmentData.link.href} className="link-more">
-              {assessmentData.link.label} <i className="fa-solid fa-arrow-right" />
-            </Link>
           </div>
 
           <div className="reveal from-l">
-            <div className="vis-panel">
-              <div className="vis-header">
-                <div className="macdot r" />
-                <div className="macdot y" />
-                <div className="macdot g" />
-                <span className="vis-title">Debriefing Report - Scenario Complete</span>
-              </div>
-              <div className="vis-body">
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    marginBottom: '16px',
-                  }}
-                >
-                  <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--navy)' }}>
-                    <i className="fa-solid fa-file-medical" style={{ color: 'var(--blue)', marginRight: '6px' }} />
-                    {report.scenario}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '12px',
-                      fontWeight: 700,
-                      background: 'var(--green-lt)',
-                      color: '#1e7a2e',
-                      padding: '4px 12px',
-                      borderRadius: '100px',
-                    }}
-                  >
-                    {report.overallScore}
-                  </span>
-                </div>
-
-                {report.scores.map((s, i) => (
-                  <div className="score-row" key={i}>
-                    <span className="score-name">{s.name}</span>
-                    <div className="score-bar">
-                      <div
-                        className={`score-fill${s.color === 'green' ? ' g' : ''}`}
-                        style={{
-                          width: `${s.percent}%`,
-                          ...(s.color === 'amber' ? { background: colorMap.amber } : {}),
-                        }}
-                      />
-                    </div>
-                    <span className="score-val">{s.value.toFixed(1)}</span>
-                  </div>
-                ))}
-
-                <div className="debrief-ai">
-                  <div className="debrief-ai-label">
-                    <i className="fa-solid fa-robot" /> AI Feedback
-                  </div>
-                  <p>{report.aiFeedback}</p>
-                </div>
-              </div>
-            </div>
+            <img
+              src="/images/xr-platform/debriefing.png"
+              alt="Debriefing report showing clinical performance scores"
+              style={{ width: '100%', borderRadius: '12px', boxShadow: '0 8px 40px rgba(15,45,82,0.14)', display: 'block' }}
+            />
           </div>
         </div>
       </div>
@@ -403,7 +345,7 @@ function Integrations() {
    ───────────────────────────────────────────────────────────── */
 function Faq() {
   return (
-    <section className="section">
+    <section className="section" id="faq">
       <div className="inner">
         <div className="sec-header center reveal">
           <span className="sec-label">{faqData.label}</span>
@@ -421,6 +363,10 @@ function Faq() {
 export default function ForUniversitiesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'For Universities', path: '/for-universities' },
+      ])} />
       {/* <AudienceSwitcher /> */}
       <Hero />
       <ProblemStrip />

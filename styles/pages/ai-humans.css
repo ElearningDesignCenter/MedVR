@@ -390,9 +390,7 @@
   margin-right: 5px;
 }
 
-@media (max-width: 1024px) {
-  .aih-steps-grid { grid-template-columns: 1fr; }
-}
+/* aih-steps-grid responsive handled in main block below */
 
 
 /* ═══════════════════════════════════════════════════════════
@@ -552,18 +550,68 @@
 /* ═══════════════════════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════════════════════ */
+
+/* ── 1024px: multi-col → 2-col ───────────────────────────────── */
 @media (max-width: 1024px) {
-  .aih-hero-inner           { grid-template-columns: 1fr; gap: 36px; }
-  .aih-problem-grid         { grid-template-columns: repeat(2, 1fr); }
-  .aih-cases-grid           { grid-template-columns: repeat(2, 1fr); }
-  .aih-platform-section .aih-cap-grid { grid-template-columns: repeat(2, 1fr); }
+  .aih-hero-inner                      { grid-template-columns: 1fr; gap: 36px; }
+  .aih-problem-grid                    { grid-template-columns: repeat(2, 1fr); }
+  .aih-steps-grid                      { grid-template-columns: repeat(2, 1fr); }
+  .aih-cases-grid                      { grid-template-columns: repeat(2, 1fr); }
+  .aih-platform-section .aih-cap-grid  { grid-template-columns: repeat(2, 1fr); }
+
+  /* Darken the entire hero background so faces don't leak around
+     or below the card — gradient sits on top of the bg image */
+  .aih-hero-bg {
+    background:
+      linear-gradient(rgba(10, 20, 55, 0.80), rgba(10, 20, 55, 0.80)),
+      url('/ai-human-persona-bg.png') center / cover no-repeat;
+  }
+
+  .aih-authoring-section::before{
+    background: transparent;
+  }
+
+  /* Card: force full grid-cell width (global .outcomes-card may
+     constrain it) and go solid so nothing bleeds through */
+  .aih-hero .outcomes-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--navy, #0f2d52);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  .aih-hero .oc-item {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
 }
 
+/* ── 768px: tablet portrait ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .aih-hero                            { padding: 56px 0 64px; }
+  .aih-h1                              { font-size: clamp(1.8rem, 5.5vw, 2.6rem); }
+  .aih-hero .outcomes-card             { padding: 20px; }
+  .aih-hero .oc-num                    { font-size: 15px; }
+  .aih-problem-grid                    { grid-template-columns: 1fr; gap: 14px; }
+  .aih-steps-grid                      { grid-template-columns: 1fr; gap: 16px; }
+  .aih-authoring-sub                   { margin-bottom: 28px; }
+}
+
+/* ── 640px: large phones ─────────────────────────────────────── */
 @media (max-width: 640px) {
-  .aih-hero                 { padding: 48px 0 56px; }
-  .aih-problem-grid         { grid-template-columns: 1fr; }
-  .aih-cases-grid           { grid-template-columns: 1fr 1fr; }
-  .aih-platform-section .aih-cap-grid { grid-template-columns: 1fr 1fr; }
-  .aih-ctas                 { flex-direction: column; }
-  .aih-ctas .btn            { width: 100%; }
+  .aih-hero                            { padding: 48px 0 56px; }
+  .aih-ctas                            { flex-direction: column; }
+  .aih-ctas .btn                       { width: 100%; justify-content: center; }
+  .aih-cases-grid                      { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .aih-platform-section .aih-cap-grid  { grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+
+/* ── 400px: small phones ─────────────────────────────────────── */
+@media (max-width: 400px) {
+  .aih-hero                            { padding: 36px 0 44px; }
+  .aih-hero-inner                      { padding: 0 16px; gap: 24px; }
+  .aih-cases-grid                      { grid-template-columns: 1fr; }
+  .aih-platform-section .aih-cap-grid  { grid-template-columns: 1fr; }
+  .aih-problem-grid                    { gap: 10px; }
 }

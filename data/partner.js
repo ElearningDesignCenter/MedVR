@@ -11,7 +11,7 @@ export const heroData = {
   ctaSecondary: { label: 'Download Partner Guide', href: '/partner-guide.pdf' },
   stats: [
     { value: '50+', label: 'Partner Institutions' },
-    { value: '208+', label: 'Clinical Scenarios' },
+    { value: '300+', label: 'Clinical Scenarios' },
     { value: '94%', label: 'Learner Satisfaction' },
     { value: '2.4×', label: 'Faster Proficiency' },
   ],

@@ -1,6 +1,9 @@
 import Link from 'next/link';
 
-export const metadata = { title: 'Page not found' };
+export const metadata = {
+  title: { absolute: 'Page not found | MedVR Education' },
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
   return (

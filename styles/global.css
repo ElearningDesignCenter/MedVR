@@ -378,6 +378,11 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Clip horizontal overflow at the root so Android Chrome compositing
+     layers (marquee mask, reveal transforms) can't widen the page scroll
+     extent. body { overflow-x: hidden } alone is insufficient on Android
+     because compositing contexts escape the body scroll container. */
+  overflow-x: hidden;
 }
 
 body {
@@ -691,7 +696,7 @@ a.sf-contact-item:hover {
 
 .btn-blue {
   background: var(--blue-500);
-  color: var(--white);
+  color: var(--white) !important;
 }
 
 .btn-blue:hover {
@@ -1610,11 +1615,22 @@ a.sf-contact-item:hover {
     display: flex;
     gap: var(--space-3);
     margin-top: var(--space-4);
+    padding: 0 var(--space-4) var(--space-4);
   }
 
   .nav-drawer .drawer-actions .btn {
     flex: 1;
     justify-content: center;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--fs-400);
+    /* 16px — consistent size for both */
+  }
+
+  /* --color-border-strong is #D3D6E3 — nearly invisible on white.
+     Override to a legible navy border inside the drawer. */
+  .nav-drawer .drawer-actions .btn-outline {
+    border-color: var(--navy-700);
+    color: var(--navy-700);
   }
 }
 
@@ -1703,8 +1719,34 @@ a.sf-contact-item:hover {
 .partners-scroll-wrap {
   overflow: hidden;
   position: relative;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  /* REMOVED: -webkit-mask-image / mask-image — on Android Chrome a mask
+     forces a GPU compositing layer whose paint area is computed BEFORE
+     the overflow clip, so the full max-content width of .partners-track
+     bleeds into the page's horizontal scroll extent (white strip bug).
+     Replaced with ::before / ::after gradient overlays which achieve the
+     same visual fade without creating a compositing layer. */
+}
+
+/* Edge-fade overlays — same visual result as the old mask, no compositing */
+.partners-scroll-wrap::before,
+.partners-scroll-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.partners-scroll-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--white, #fff), transparent);
+}
+
+.partners-scroll-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--white, #fff), transparent);
 }
 
 .partners-track {
@@ -1712,7 +1754,7 @@ a.sf-contact-item:hover {
   align-items: center;
   gap: 56px;
   width: max-content;
-  animation: partners-scroll 70s linear infinite;
+  animation: partners-scroll 85s linear infinite;
 }
 
 .partners-scroll-wrap:hover .partners-track {
@@ -1777,26 +1819,29 @@ a.sf-contact-item:hover {
     transform: none;
   }
 }
+
 /* ── Footer social links ─────────────────────────────────── */
 .sf-socials {
   display: flex;
   gap: 12px;
   margin-top: 16px;
 }
+
 .sf-social-link {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255,255,255,0.7);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 15px;
   text-decoration: none;
   transition: background 0.2s, color 0.2s;
 }
+
 .sf-social-link:hover {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.2);
   color: #fff;
 }

@@ -1,0 +1,68 @@
+══════════════════════════════════════════════════════════
+  MedVR asset migration  (WRITE)
+  root: C:\Development\Development\medvr-ed-bot
+══════════════════════════════════════════════════════════
+
+Scanned 175 text files; 19 contain medvr.education image URLs.
+Manifest entries: 979 (./assets_to_migrate.txt)
+Unique image URLs: 2075  (wp-content to fetch: 970, new-site local paths: 7, only in scripts/SQL (ignored, use --include-scripts): 1094)
+  of which only known from the manifest (runtime/DB content): 0
+
+Downloading with concurrency 4…
+Old-script outputs (/assets/medvr/…) re-pointed to /wp-content/…: 54
+
+── Rewrites ─────────────────────────────────────────────
+Rewrote 985 references in 5 files:
+  • app/clinical-simulations-in-vr/page.js
+  • assets_to_migrate.txt
+  • data/about.js
+  • data/home.js
+  • data/site.js
+Not rewritten on purpose (scripts/, SQL dump, redirects, next.config): scripts/import-simulations-from-sql.mjs, scripts/revert-cdn-const.mjs, scripts/seed-team.mjs, scripts/u199036537_medvr.sql
+
+── Unresolved / dynamic patterns ────────────────────────
+  none
+
+── MISSING AT SOURCE / needs manual replacement ──────────
+  none
+
+── Header logo ──────────────────────────────────────────
+  public/logos/brand-nav.webp EXISTS locally (33682 bytes). Absolute refs to fix: assets_to_migrate.txt
+
+── Absolute URLs for og:image / twitter:image / JSON-LD ─
+  OK  app/layout.js sets metadataBase -> relative openGraph/twitter images are emitted as absolute URLs by Next.
+  OK  lib/seo.js has absoluteUrl(); JSON-LD image/logo fields built there (courseJsonLd, organization logo) prefix SITE_URL to relative paths.
+  REVIEW  app/clinical-simulations-in-vr/page.js:12: image: '/wp-content/uploads/2022/01/IV-inf-L1.jpg',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+  REVIEW  app/clinical-simulations-in-vr/page.js:31: image: '/wp-content/uploads/2022/01/IV-inf-L1.jpg',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+  REVIEW  data/about.js:8: image: '/wp-content/uploads/2021/08/Rajat-profile-300.jpg',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+  REVIEW  data/about.js:15: image: '/wp-content/uploads/2021/11/ali-Hafiz.jpg',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+  REVIEW  data/about.js:22: image: '/wp-content/uploads/2024/05/Christian-Grant.jpg',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+  REVIEW  data/about.js:29: image: '/wp-content/uploads/2023/09/Andrew-Eyre-Headshot.jpg',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+  REVIEW  data/about.js:36: image: '/wp-content/uploads/2024/09/DiFrancesco-Headshot.jpg',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+  REVIEW  data/about.js:43: image: '/wp-content/uploads/2022/04/MZ-300.jpg',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+  REVIEW  data/about.js:50: image: '/wp-content/uploads/2022/12/martin-kuuskne.jpg',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+  REVIEW  data/about.js:57: image: '/wp-content/uploads/2021/08/Terri-Millerd-1.jpg',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+  REVIEW  data/about.js:64: image: '/wp-content/uploads/2023/02/Ray.jpg',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+  REVIEW  data/about.js:92: image: '/wp-content/uploads/2025/08/image-scaled.png',  -> fine if it only reaches metadata (metadataBase) or absoluteUrl(); wrap in absoluteUrl() if it is put into JSON-LD directly.
+
+── next.config ──────────────────────────────────────────
+  next.config.mjs: KEEP { protocol: 'https', hostname: 'medvr.education' } in images.remotePatterns. 0 image URLs are only known from the manifest (stored in MongoDB/Sanity, rendered through next/image as absolute medvr.education URLs). After the DNS switch those URLs are served by Vercel from /public/wp-content/… (same path), and next/image needs the host to stay allowed. Remove it only after the DB/CMS values are changed to root-relative paths.
+  No rewrite is needed for /wp-content/*: files in /public are served at the same path by Next.js and Vercel. Paths that are missing locally simply 404 (listed above under MISSING AT SOURCE).
+
+── Summary ──────────────────────────────────────────────
+  Found (unique image URLs) : 2075
+  To fetch (wp-content)     : 970
+  Downloaded                : 970
+  Skipped (already present) : 0
+  Failed                    : 0
+  Missing at source         : 0
+  Files rewritten            : 5 (985 replacements)
+  Unresolved patterns       : 0
+  Size before/after         : 451.8 MB / 451.8 MB
+  Repo asset refs left      : 3 (see asset-results.json)
+  Logs: asset-migration-logs/asset-results.csv, asset-results.json
+
+Next steps:
+  1. npm run build && npm start  → open /, /about-us, /xr-platform and check images load from /wp-content/…
+  2. git status / git diff       → review, then commit public/wp-content and the code changes.
+  3. DB/CMS-held URLs (MongoDB scenarios & team, Sanity blog) keep absolute medvr.education URLs; they work after the DNS switch because the files now exist at the same path.

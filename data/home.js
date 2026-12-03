@@ -3,7 +3,7 @@
  * Each export maps to one section component in components/home/.
  */
 
-const CDN = 'https://medvr.education/wp-content/cache/wpspeed/images';
+const CDN = 'https://pub-6a51b5ce3f48426d85ef47ad3122e7dc.r2.dev/wp-content/cache/wpspeed/images';
 
 export const heroTrustPills = [
   'Parkview Health',
@@ -22,13 +22,13 @@ export const previewCategories = [
 ];
 
 export const previewStats = [
-  { num: '208+', label: 'Scenarios' },
+  { num: '300+', label: 'Scenarios' },
   { num: '18', label: 'Categories' },
   { num: '50+', label: 'Institutions' },
 ];
 
 export const stats = [
-  { num: '200', sup: '+', label: 'Clinical Scenarios', sub: 'Across 18 specialty categories' },
+  { num: '300', sup: '+', label: 'Clinical Scenarios', sub: 'Across 18 specialty categories' },
   { num: '50', sup: '+', label: 'Partner Institutions', sub: 'Universities & hospital systems' },
   { num: '94', sup: '%', label: 'Learner Satisfaction', sub: 'Parkview clinical study, 2024' },
   { num: '2.4', sup: '\u00d7', label: 'Faster Proficiency', sub: 'vs. traditional orientation' },
@@ -173,13 +173,13 @@ export const categories = [
 
 export const media = {
   heroVideo:
-    'https://prismic-io.s3.amazonaws.com/elearningwebsite/ea7c94dc-f5fe-4b34-8a1a-9f7a09b17a30_Homebanner_New+updated+20.12.2023.mp4',
+    'https://pub-6a51b5ce3f48426d85ef47ad3122e7dc.r2.dev/home/homebanner.mp4',
   hrsVideo:
     'https://prismic-io.s3.amazonaws.com/elearningwebsite/33c06821-0c38-4957-a0ba-6b16284661b0_HRS+promo.mp4',
   hrsPoster: `${CDN}/075f3184ccb39814219f3b9fbcde21cbffbd8ffd.webp`,
   aiHumansShot: `${CDN}/a2bfd1df5803fda106cc608991fba5e1e8cf23bc.webp`,
   dashboardShot: `${CDN}/29626175483d74dfdbe1db3cbbc90b7640355100.webp`,
   curriculumShot: `${CDN}/253499daf5f5280d6075088de29bd4e57b985450.webp`,
-  xrBackdrop: 'https://medvr.education/wp-content/uploads/2020/10/benefits2.jpg',
+  xrBackdrop: 'https://pub-6a51b5ce3f48426d85ef47ad3122e7dc.r2.dev/wp-content/uploads/2020/10/benefits2.jpg',
   mixedRealityVimeo: 'https://player.vimeo.com/video/899189156?autoplay=0&title=0&byline=0&portrait=0',
 };

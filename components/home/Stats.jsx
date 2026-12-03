@@ -23,9 +23,6 @@ export default function Stats() {
         <i className="fa-solid fa-quote-left" style={{ marginRight: 8, opacity: 0.5 }} aria-hidden="true" />
         In Parkview Health&apos;s 2024 clinical study, new hires reached proficiency 2.4&times; faster
         than with traditional orientation.
-        <Link href="/research" className="link-more" style={{ marginLeft: 6 }}>
-          View the study <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-        </Link>
       </p>
     </div>
   );

@@ -1,15 +1,19 @@
 import Link from 'next/link';
+import VideoPlayer from './VideoPlayer';
 import Testimonials from '@/components/home/Testimonials';
 import Stats from '@/components/home/Stats';
 import FaqAccordion from '@/components/for-universities/FaqAccordion';
 import CtaBand from '@/components/ui/CtaBand';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import '@/styles/pages/ai-humans.css';
 
-export const metadata = {
-  title: 'AI-Humans | AI-Based Patient Assessment | MedVR Education',
+export const metadata = pageMetadata({
+  title: 'AI-Humans | AI-Based Patient Assessment',
   description:
     "Create lifelike virtual patient encounters in minutes. MedVR Education's AI-Humans platform lets faculty build, publish, and assess no-code AI patient simulations across VR and web - with real-time debriefing.",
-};
+  path: '/ai-humans',
+});
 
 /* ─────────────────────────────────────────────────────────────
    DATA - updated per Website_Feedback_AI_Humans_.csv
@@ -22,7 +26,7 @@ const heroData = {
   description:
     "Complete a simple educator-friendly template, and MedVR Education generates an interactive virtual patient conversation aligned with your learning objectives.",
   primaryCta: { href: '/contact', label: 'Book a Demo', icon: 'fa-calendar' },
-  secondaryCta: { href: '/clinical-study', label: 'Explore Library', icon: 'fa-book-open' },
+  secondaryCta: { href: '/simulation-library', label: 'Explore Library', icon: 'fa-book-open' },
   stats: [
     { value: 'Minutes', label: 'Create a complete virtual patient case' },
     { value: 'Guided Authoring', label: 'No programming or AI prompting required' },
@@ -76,7 +80,7 @@ const avatarFeature = {
   ],
   link: { href: '/contact', label: 'See avatars in action' },
   icon: 'fa-face-smile', badge: 'Latest avatar tech',
-  img: 'https://medvr.education/wp-content/uploads/2024/09/Expression-Avatar.jpg',
+  img: '/assets/medvr/uploads/2024-09-Expression-Avatar.webp',
   imgAlt: 'AI avatar with expressive facial emotions',
 };
 
@@ -93,7 +97,7 @@ const voiceFeature = {
   ],
   link: { href: '/contact', label: 'Hear the difference' },
   icon: 'fa-waveform-lines', badge: 'AI-generated live',
-  img: 'https://medvr.education/wp-content/uploads/2024/09/AI-voice-thumb2.jpg',
+  img: '/assets/medvr/uploads/2024-09-AI-voice-thumb2.webp',
   imgAlt: 'AI voice engine for realistic patient simulation',
 };
 
@@ -110,7 +114,7 @@ const multilingualFeature = {
   ],
   link: { href: '/contact', label: 'Request a Language' },
   icon: 'fa-language', badge: 'Global-ready',
-  img: 'https://medvr.education/wp-content/uploads/2024/11/AI-humans-multilingual.jpg',
+  img: '/assets/medvr/uploads/2024-11-AI-humans-multilingual.webp',
   imgAlt: 'AI-Humans multilingual patient simulation',
 };
 
@@ -322,11 +326,15 @@ function AvatarFeature() {
             <Link href={f.link.href} className="link-more">{f.link.label} <i className="fa-solid fa-arrow-right" /></Link>
           </div>
           <div className="reveal from-r">
-            <div className="aih-feat-panel">
+            <div className="aih-feat-panel" style={{ position: 'relative' }}>
               <div className="aih-feat-panel-head">
                 <i className={`fa-solid ${f.icon}`} /> {f.badge}
               </div>
-              <img src={f.img} alt={f.imgAlt} loading="lazy" className="aih-feat-img" />
+              <VideoPlayer
+                src="https://player.vimeo.com/video/1006484547?autoplay=1"
+                img={f.img}
+                imgAlt={f.imgAlt}
+              />
             </div>
           </div>
         </div>
@@ -356,11 +364,15 @@ function VoiceFeature() {
             <Link href={f.link.href} className="link-more">{f.link.label} <i className="fa-solid fa-arrow-right" /></Link>
           </div>
           <div className="reveal from-l">
-            <div className="aih-feat-panel light">
+            <div className="aih-feat-panel light" style={{ position: 'relative' }}>
               <div className="aih-feat-panel-head">
                 <i className={`fa-solid ${f.icon}`} style={{ color: 'var(--blue)' }} /> {f.badge}
               </div>
-              <img src={f.img} alt={f.imgAlt} loading="lazy" className="aih-feat-img" />
+              <VideoPlayer
+                src="https://player.vimeo.com/video/1006496300?autoplay=1"
+                img={f.img}
+                imgAlt={f.imgAlt}
+              />
             </div>
           </div>
         </div>
@@ -368,7 +380,6 @@ function VoiceFeature() {
     </section>
   );
 }
-
 /* ─────────────────────────────────────────────────────────────
    MULTILINGUAL FEATURE - blue-lt
    ───────────────────────────────────────────────────────────── */
@@ -390,11 +401,15 @@ function MultilingualFeature() {
             <Link href={f.link.href} className="link-more">{f.link.label} <i className="fa-solid fa-arrow-right" /></Link>
           </div>
           <div className="reveal from-r">
-            <div className="aih-feat-panel light">
+            <div className="aih-feat-panel light" style={{ position: 'relative' }}>
               <div className="aih-feat-panel-head">
                 <i className={`fa-solid ${f.icon}`} style={{ color: 'var(--blue)' }} /> {f.badge}
               </div>
-              <img src={f.img} alt={f.imgAlt} loading="lazy" className="aih-feat-img" />
+              <VideoPlayer
+                src="https://player.vimeo.com/video/1034472129?autoplay=1"
+                img={f.img}
+                imgAlt={f.imgAlt}
+              />
             </div>
           </div>
         </div>
@@ -402,7 +417,6 @@ function MultilingualFeature() {
     </section>
   );
 }
-
 /* ─────────────────────────────────────────────────────────────
    ASSESSMENT - white + vis-panel
    ───────────────────────────────────────────────────────────── */
@@ -426,8 +440,8 @@ function Assessment() {
             </Link>
           </div>
           <div className="reveal from-l">
-            <img src="https://medvr.education/wp-content/uploads/2024/09/WEB_VR.jpg" alt="AI-Humans assessment report" loading="lazy" className="aih-feat-img" />
-          </div>
+  <img src="/assets/medvr/uploads/2024-09-WEB_VR.webp" alt="AI-Humans assessment report" loading="lazy" className="aih-feat-img" />
+</div>
         </div>
       </div>
     </section>
@@ -550,6 +564,10 @@ function Faq() {
 export default function AiHumansPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'AI-Humans', path: '/ai-humans' },
+      ])} />
       <Hero />
       <ProblemStrip />
       <AvatarFeature />

@@ -21,7 +21,7 @@ export default function MixedReality() {
               </li>
               <li>
                 <i className="fa-solid fa-circle-check" aria-hidden="true" />
-                Works with Meta Quest 3
+                Works with Meta Quest
               </li>
             </ul>
             <Link href="https://calendly.com/m-laduke/30min" className="link-more">

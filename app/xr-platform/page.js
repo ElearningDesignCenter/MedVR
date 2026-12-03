@@ -1,37 +1,41 @@
 // app/the-medvr-education-platform/page.js
 import Image from 'next/image';
 import Link from 'next/link';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import '@/styles/pages/xr-platform.css';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'MedVR Education XR Platform | Manage XR Healthcare Training',
   description:
     'Globally manage XR programs in one step. Select, manage, deploy, debrief, and integrate - all from one platform.',
-};
+  path: '/xr-platform',
+  image: '/images/xr-platform/medVR-library.webp',
+});
 
 const HOW_IT_WORKS = [
   {
-    icon: 'https://medvr.education/wp-content/uploads/2023/08/select-64.png',
+    icon: '/assets/medvr/uploads/2023-08-select-64.webp',
     title: 'Select',
     body: 'From a range of options, select the XR program best suited to your organization.',
   },
   {
-    icon: 'https://medvr.education/wp-content/uploads/2023/08/manage.png',
+    icon: '/assets/medvr/uploads/2023-08-manage.webp',
     title: 'Manage',
     body: 'Manage and modify content permissions to specific users, groups and organizations.',
   },
   {
-    icon: 'https://medvr.education/wp-content/uploads/2023/08/deploy.png',
+    icon: '/assets/medvr/uploads/2023-08-deploy.webp',
     title: 'Deploy',
     body: 'Remotely and wirelessly deploy XR content globally to any headset.',
   },
   {
-    icon: 'https://medvr.education/wp-content/uploads/2023/08/debriefing.png',
+    icon: '/assets/medvr/uploads/2023-08-debriefing.webp',
     title: 'Debriefing',
     body: 'View and analyze training performance data at a deeper level.',
   },
   {
-    icon: 'https://medvr.education/wp-content/uploads/2023/08/integration.png',
+    icon: '/assets/medvr/uploads/2023-08-integration.webp',
     title: 'Integrate',
     body: 'Integrate data with any LMS using our API.',
   },
@@ -39,7 +43,7 @@ const HOW_IT_WORKS = [
 
 const FEATURES = [
   {
-    icon: 'https://medvr.education/wp-content/uploads/2023/08/manage.png',
+    icon: '/assets/medvr/uploads/2023-08-manage.webp',
     title: 'User Management',
     bullets: [
       'Easily manage and report rollups by assigning users to organization units',
@@ -49,7 +53,7 @@ const FEATURES = [
     ],
   },
   {
-    icon: 'https://medvr.education/wp-content/uploads/2023/08/content-management.png',
+    icon: '/assets/medvr/uploads/2023-08-content-management.webp',
     title: 'Content Management',
     bullets: [
       'Over-the-air delivery of training content to headset',
@@ -59,7 +63,7 @@ const FEATURES = [
     ],
   },
   {
-    icon: 'https://medvr.education/wp-content/uploads/2023/08/platform-login.png',
+    icon: '/assets/medvr/uploads/2023-08-platform-login.webp',
     title: 'Platform Login Options',
     bullets: [
       'Login with MedVR Education credentials',
@@ -68,7 +72,7 @@ const FEATURES = [
     ],
   },
   {
-    icon: 'https://medvr.education/wp-content/uploads/2023/08/analytics-and-reporting.png',
+    icon: '/assets/medvr/uploads/2023-08-analytics-and-reporting.webp',
     title: 'Analytics Reporting',
     bullets: [
       'User and Module Based Reporting',
@@ -79,7 +83,7 @@ const FEATURES = [
     ],
   },
   {
-    icon: 'https://medvr.education/wp-content/uploads/2023/08/API-integration.png',
+    icon: '/assets/medvr/uploads/2023-08-API-integration.webp',
     title: 'API Integration',
     bullets: [
       'Integrate with LMS',
@@ -165,11 +169,15 @@ const DEEP_DIVES = [
 export default function XRPlatformPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'XR Platform', path: '/xr-platform' },
+      ])} />
       {/* ── Hero ──────────────────────────────────────────── */}
       <section className="xp-hero">
         <div className="xp-hero-img-wrap">
           <Image
-            src="https://medvr.education/wp-content/uploads/2023/08/XR-platform-banner.jpg"
+            src="/assets/medvr/uploads/2023-08-XR-platform-banner.webp"
             alt="Learner practicing VR nursing skills on the MedVR Education XR Platform"
             fill
             priority
@@ -193,7 +201,7 @@ export default function XRPlatformPage() {
             <Link href="/partner-with-us#partner-form" className="btn btn-blue">
               Get a Demo →
             </Link>
-            <a href="http://xr.medvr.education/login" className="xp-cta-secondary" target="_blank" rel="noopener noreferrer">
+            <a href="https://platform.medvr.education/signin" className="xp-cta-secondary" target="_blank" rel="noopener noreferrer">
               Login to Platform →
             </a>
           </div>
@@ -231,7 +239,7 @@ export default function XRPlatformPage() {
           </div>
           <div className="xp-process-img-wrap">
             <Image
-              src="https://medvr.education/wp-content/uploads/2023/08/XR-Process.png"
+              src="/assets/medvr/uploads/2023-08-XR-Process.webp"
               alt="XR Training Process diagram"
               fill
               className="xp-process-img"
@@ -305,13 +313,13 @@ export default function XRPlatformPage() {
               with the latest in medical education. You have the freedom to pick and choose the
               solutions that best match what you're looking for.
             </p>
-            <Link href="/clinical-study" className="xp-cta-primary xp-cta-primary--navy">
+            <Link href="/simulation-library" className="xp-cta-primary xp-cta-primary--navy">
               Explore the Library →
             </Link>
           </div>
           <div className="xp-library-img-wrap">
             <Image
-              src="https://medvr.education/wp-content/uploads/2023/08/medVR-library.png"
+              src="/assets/medvr/uploads/2023-08-medVR-library.webp"
               alt="MedVR Education XR simulation library"
               fill
               className="xp-deep-img"
@@ -342,7 +350,7 @@ export default function XRPlatformPage() {
           </div>
           <div className="xp-deep-img-wrap">
             <Image
-              src="https://medvr.education/wp-content/uploads/2023/08/manage-program-v2.png"
+              src="/assets/medvr/uploads/2023-08-manage-program-v2.webp"
               alt="Manage unlimited XR training programs"
               fill
               className="xp-deep-img"
@@ -371,7 +379,7 @@ export default function XRPlatformPage() {
           </div>
           <div className="xp-deep-img-wrap">
             <Image
-              src="https://medvr.education/wp-content/uploads/2023/08/Deploy-remotely-v2.png"
+              src="/assets/medvr/uploads/2023-08-Deploy-remotely-v2.webp"
               alt="Remote OTA headset deployment"
               fill
               className="xp-deep-img"
@@ -402,7 +410,7 @@ export default function XRPlatformPage() {
           </div>
           <div className="xp-deep-img-wrap">
             <Image
-              src="https://medvr.education/wp-content/uploads/2023/08/LMS-integration-v2.png"
+              src="/assets/medvr/uploads/2023-08-LMS-integration-v2.webp"
               alt="LMS Integration with MedVR Education API"
               fill
               className="xp-deep-img"
@@ -438,7 +446,7 @@ export default function XRPlatformPage() {
           <h2 className="xp-faq-cta-title">Got any questions?</h2>
           <p className="xp-faq-cta-sub">Browse our frequently asked questions or contact us directly.</p>
           <div className="xp-faq-cta-btns">
-            <Link href="/vr-nursing-skills" className="btn btn-blue">Frequently Asked Questions →</Link>
+            <Link href="/for-universities#faq" className="btn btn-blue">Frequently Asked Questions →</Link>
             <Link href="/partner-with-us#partner-form" className="btn btn-outline">Contact Us →</Link>
           </div>
         </div>

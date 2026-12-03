@@ -75,6 +75,8 @@ export const post = defineType({
       name: 'body',
       title: 'Body',
       type: 'array',
+      description:
+        'Insert an Image block and set Alt Text. Older posts may use a paragraph: [Image: https://… | alt text]. Without the “| alt text” part, the post title is used as the alt.',
       of: [
         {
           type: 'block',

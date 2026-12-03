@@ -1,0 +1,3248 @@
+[
+  {
+    "source": "/18-reasons-to-opt-for-medvr-education-vr-simulations",
+    "destination": "/blog/18-reasons-to-opt-for-medvr-education-vr-simulations",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/8-benefits-of-using-vr-for-nursing-refresher-courses",
+    "destination": "/blog/8-benefits-of-using-vr-for-nursing-refresher-courses",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/ai-based-patient-assessment-in-vr-scenarios",
+    "destination": "/blog/ai-based-patient-assessment-in-vr-scenarios",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/ai-healthcare-education-medvr-sonoran-partnership",
+    "destination": "/blog/ai-healthcare-education-medvr-sonoran-partnership",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/ai-humans-ai-based-patient-assessment",
+    "destination": "/ai-humans",
+    "confidence": "high",
+    "method": "rename"
+  },
+  {
+    "source": "/benefits-of-multiplayer-vr-training",
+    "destination": "/blog/benefits-of-multiplayer-vr-training",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/blog/feed",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "feed"
+  },
+  {
+    "source": "/bone-marrow-biopsy",
+    "destination": "/simulation-library/bone-marrow-biopsy-aspiration",
+    "confidence": "medium",
+    "method": "near-slug",
+    "note": "Root landing page. Closest scenario is bone-marrow-biopsy-aspiration."
+  },
+  {
+    "source": "/bone-marrow-biopsy-and-aspiration",
+    "destination": "/blog/bone-marrow-biopsy-and-aspiration",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/burn-wound-care-a-critical-care-nursing-skill",
+    "destination": "/blog/burn-wound-care-a-critical-care-nursing-skill",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/can-simulations-promote-diversity-and-inclusion",
+    "destination": "/blog/can-simulations-promote-diversity-and-inclusion",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/category/artificial-intelligence",
+    "destination": "/blog",
+    "confidence": "medium",
+    "method": "category-to-blog",
+    "note": "WordPress blog category archive."
+  },
+  {
+    "source": "/category/haptic-feedback",
+    "destination": "/blog",
+    "confidence": "medium",
+    "method": "category-to-blog",
+    "note": "WordPress blog category archive."
+  },
+  {
+    "source": "/category/medical-simulation",
+    "destination": "/blog",
+    "confidence": "medium",
+    "method": "category-to-blog",
+    "note": "WordPress blog category archive."
+  },
+  {
+    "source": "/category/medvr-education",
+    "destination": "/blog",
+    "confidence": "medium",
+    "method": "category-to-blog",
+    "note": "WordPress blog category archive."
+  },
+  {
+    "source": "/category/open-scenario",
+    "destination": "/blog",
+    "confidence": "medium",
+    "method": "category-to-blog",
+    "note": "WordPress blog category archive."
+  },
+  {
+    "source": "/category/patient-assessment",
+    "destination": "/blog",
+    "confidence": "medium",
+    "method": "category-to-blog",
+    "note": "WordPress blog category archive."
+  },
+  {
+    "source": "/category/uncategorized",
+    "destination": "/blog",
+    "confidence": "medium",
+    "method": "category-to-blog",
+    "note": "WordPress blog category archive."
+  },
+  {
+    "source": "/category/vr-simulation",
+    "destination": "/blog",
+    "confidence": "medium",
+    "method": "category-to-blog",
+    "note": "WordPress blog category archive."
+  },
+  {
+    "source": "/category/vr-training",
+    "destination": "/blog",
+    "confidence": "medium",
+    "method": "category-to-blog",
+    "note": "WordPress blog category archive."
+  },
+  {
+    "source": "/clinical-simulations-in-vr-can-transform-medical-education",
+    "destination": "/blog/clinical-simulations-in-vr-can-transform-medical-education",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/clinical-skills-scenarios",
+    "destination": "/simulation-library",
+    "confidence": "medium",
+    "method": "section-rename"
+  },
+  {
+    "source": "/coming-soon",
+    "destination": "/",
+    "confidence": "low",
+    "method": "retired"
+  },
+  {
+    "source": "/comments/feed",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "feed"
+  },
+  {
+    "source": "/contact-us",
+    "destination": "/contact",
+    "confidence": "high",
+    "method": "rename",
+    "note": "WordPress contact page."
+  },
+  {
+    "source": "/control-motion-sickness-in-vr",
+    "destination": "/blog/control-motion-sickness-in-vr",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/creating-patient-safety-vr-simulation-scenarios-in-partnership-with-mount-sinai-health-system",
+    "destination": "/blog/creating-patient-safety-vr-simulation-scenarios-in-partnership-with-mount-sinai-health-system",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/csp",
+    "destination": "/simulation-library/central-sterile-processing",
+    "confidence": "medium",
+    "method": "near-slug",
+    "note": "Page title is Central Sterile Processing. Confirm this scenario is the intended target."
+  },
+  {
+    "source": "/develop-clinical-judgement-skills-with-medvr-ed-simulation",
+    "destination": "/blog/develop-clinical-judgement-skills-with-medvr-ed-simulation",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/emerging-trends-in-vr-simulations",
+    "destination": "/blog/emerging-trends-in-vr-simulations",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/end-to-end-ai-scenarios-to-enhance-mental-health-assessment-training",
+    "destination": "/blog/end-to-end-ai-scenarios-to-enhance-mental-health-assessment-training",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/endotracheal-intubation-training-for-nurses",
+    "destination": "/blog/endotracheal-intubation-training-for-nurses",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/explo-partners-with-medvr-education-for-its-medical-education-summer-curriculum",
+    "destination": "/blog/explo-partners-with-medvr-education-for-its-medical-education-summer-curriculum",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/faq-test",
+    "destination": "/",
+    "confidence": "low",
+    "method": "test-page"
+  },
+  {
+    "source": "/feed",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "feed"
+  },
+  {
+    "source": "/foley-catheter-insertion-a-core-nursing-procedure",
+    "destination": "/blog/foley-catheter-insertion-a-core-nursing-procedure",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/healthcare-procedures-training-vr-manikin-or-both",
+    "destination": "/blog/healthcare-procedures-training-vr-manikin-or-both",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/heart-rhythm-society-partners-with-medvr-education-to-build-an-electrophysiology-curriculum-in-vr-that-will-enable-learners-to-earn-their-ep-credits",
+    "destination": "/blog/heart-rhythm-society-partners-with-medvr-education-to-build-an-electrophysiology-curriculum-in-vr-that-will-enable-learners-to-earn-their-ep-credits",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/helpie_faq_page",
+    "destination": "/for-universities",
+    "confidence": "low",
+    "method": "faq-fallback",
+    "note": "FAQ plugin page."
+  },
+  {
+    "source": "/helping-healthcare-professionals-train-for-picc-insertion",
+    "destination": "/blog/helping-healthcare-professionals-train-for-picc-insertion",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/home-page-why-us",
+    "destination": "/",
+    "confidence": "low",
+    "method": "retired",
+    "note": "Legacy homepage fragment."
+  },
+  {
+    "source": "/implementation-of-vr-training-methods-at-childrens-medical-center-environmental-services",
+    "destination": "/blog/implementation-of-vr-training-methods-at-childrens-medical-center-environmental-services",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/importance-of-haptic-feedback-in-healthcare-training",
+    "destination": "/blog/importance-of-haptic-feedback-in-healthcare-training",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/in-vr-customization-of-healthcare-simulations",
+    "destination": "/blog/in-vr-customization-of-healthcare-simulations",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/iv-insertion-a-core-medical-procedure",
+    "destination": "/blog/iv-insertion-a-core-medical-procedure",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/mcmaster-university-partners-with-medvr-education-to-research-vr-as-a-viable-option-for-medical-training",
+    "destination": "/blog/mcmaster-university-partners-with-medvr-education-to-research-vr-as-a-viable-option-for-medical-training",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/medvr-ed-connect-participate-in-virtual-healthcare-training-sessions-via-a-pc-laptop",
+    "destination": "/blog/medvr-ed-connect-participate-in-virtual-healthcare-training-sessions-via-a-pc-laptop",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/medvr-ed-partners-with-parkview-mirro-center-for-research-and-innovation",
+    "destination": "/blog/medvr-ed-partners-with-parkview-mirro-center-for-research-and-innovation",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/menu",
+    "destination": "/",
+    "confidence": "low",
+    "method": "retired"
+  },
+  {
+    "source": "/mixed-reality-augment-your-healthcare-training",
+    "destination": "/blog/mixed-reality-augment-your-healthcare-training",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/multi-patient-scenario-in-vr",
+    "destination": "/blog/multi-patient-scenario-in-vr",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/ng-tube-insertion",
+    "destination": "/simulation-library/ng-tube-insertion",
+    "confidence": "high",
+    "method": "root-alias-to-scenario",
+    "note": "WordPress page slug matches an active scenario."
+  },
+  {
+    "source": "/ng-tube-insertion-practice-is-the-key-to-perfection",
+    "destination": "/blog/ng-tube-insertion-practice-is-the-key-to-perfection",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/nursing-virtual-reality-transforming-healthcare-education",
+    "destination": "/blog/nursing-virtual-reality-transforming-healthcare-education",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/or-cleaning-plan-meticulously-execute-effectively",
+    "destination": "/blog/or-cleaning-plan-meticulously-execute-effectively",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/patient-education-for-successful-oral-medication-administration",
+    "destination": "/blog/patient-education-for-successful-oral-medication-administration",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/patient-room-cleaning",
+    "destination": "/simulation-library/patient-room-cleaning-vr",
+    "confidence": "medium",
+    "method": "near-slug",
+    "note": "Landing page slug is close to patient-room-cleaning-vr. Confirm before launch."
+  },
+  {
+    "source": "/perfecting-phlebotomy-skills",
+    "destination": "/blog/perfecting-phlebotomy-skills",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/phlebotomy",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "inactive-scenario",
+    "note": "Phlebotomy is active:false so its detail page 404s. An active slug phlebotomy-2 exists — confirm before pointing this URL at it."
+  },
+  {
+    "source": "/physical-therapy-aide",
+    "destination": "/simulation-library/physical-therapy-aide",
+    "confidence": "high",
+    "method": "root-alias-to-scenario",
+    "note": "WordPress page slug matches an active scenario."
+  },
+  {
+    "source": "/pointers-to-performing-a-head-to-toe-assessment",
+    "destination": "/blog/pointers-to-performing-a-head-to-toe-assessment",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/postpartum-hemorrhage-timely-identification-crucial-to-saving-lives",
+    "destination": "/blog/postpartum-hemorrhage-timely-identification-crucial-to-saving-lives",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/practice-colostomy-care-in-vr",
+    "destination": "/blog/practice-colostomy-care-in-vr",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/preparing-for-nclex-with-medvr-education",
+    "destination": "/blog/preparing-for-nclex-with-medvr-education",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/privacy-policy",
+    "destination": "https://www.nbme.org/privacy/",
+    "confidence": "low",
+    "method": "policy-not-migrated",
+    "note": "Privacy policy copy was not migrated. Needs a human-authored page before launch."
+  },
+  {
+    "source": "/login",
+    "destination": "https://platform.medvr.education/signin",
+    "confidence": "high",
+    "method": "platform-login"
+  },
+  {
+    "source": "/pta-serving-a-vital-role-in-rehabilitation",
+    "destination": "/blog/pta-serving-a-vital-role-in-rehabilitation",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/revolutionizing-emergency-response-training-with-vr-simulations",
+    "destination": "/blog/revolutionizing-emergency-response-training-with-vr-simulations",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/role-of-vr-in-building-muscle-memory-among-healthcare-professionals",
+    "destination": "/blog/role-of-vr-in-building-muscle-memory-among-healthcare-professionals",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/significance-of-debriefing-in-simulation-based-vr-training",
+    "destination": "/blog/significance-of-debriefing-in-simulation-based-vr-training",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/skilled-tracheostomy-care-is-significant-to-a-healthy-recovery",
+    "destination": "/blog/skilled-tracheostomy-care-is-significant-to-a-healthy-recovery",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/solution-list-demo",
+    "destination": "/simulation-library",
+    "confidence": "medium",
+    "method": "demo-page",
+    "note": "Internal demo listing."
+  },
+  {
+    "source": "/solution/abdominal-assessment",
+    "destination": "/simulation-library/abdominal-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/achilles-tendon-repair",
+    "destination": "/simulation-library/achilles-tendon-repair",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/acls-bradycardia-in-vr",
+    "destination": "/simulation-library/acls-bradycardia-in-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/adhd-assessment",
+    "destination": "/simulation-library/adhd-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/adult-tachydysrhythmia",
+    "destination": "/simulation-library/adult-tachydysrhythmia",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/air-ambulance-critical-response",
+    "destination": "/simulation-library/air-ambulance-critical-response",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/air-ambulance-hemorrhagic-stroke",
+    "destination": "/simulation-library/air-ambulance-hemorrhagic-stroke",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/air-ambulance-pediatric-seizure",
+    "destination": "/simulation-library/air-ambulance-pediatric-seizure",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/airway-management-tccc",
+    "destination": "/simulation-library/airway-management-tccc",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/anaphylaxis",
+    "destination": "/simulation-library/anaphylaxis",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/aortic-dissection",
+    "destination": "/simulation-library/aortic-dissection",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/apical-pulse",
+    "destination": "/simulation-library/apical-pulse",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/applying-de-escalation-techniques-anxious-to-calm",
+    "destination": "/simulation-library/applying-de-escalation-techniques-anxious-to-calm",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/arterial-blood-gas",
+    "destination": "/simulation-library/arterial-blood-gas",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/arterial-line-placement",
+    "destination": "/simulation-library/arterial-line-placement",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/assist-male-patient-to-use-urinal",
+    "destination": "/simulation-library/assist-male-patient-to-use-urinal",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/assist-patient-with-a-bedpan",
+    "destination": "/simulation-library/assist-patient-with-a-bedpan",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/atrial-fibrillation-with-rvr",
+    "destination": "/simulation-library/atrial-fibrillation-with-rvr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/autism-de-escalation",
+    "destination": "/simulation-library/autism-de-escalation",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/bedside-pericardiocentesis",
+    "destination": "/simulation-library/bedside-pericardiocentesis",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/beta-blocker-toxicity",
+    "destination": "/simulation-library/beta-blocker-toxicity",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/blurry-vision",
+    "destination": "/simulation-library/blurry-vision",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/bone-marrow-biopsy-aspiration",
+    "destination": "/simulation-library/bone-marrow-biopsy-aspiration",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/bougie-intubation",
+    "destination": "/simulation-library/bougie-intubation",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/burn-wound-care",
+    "destination": "/simulation-library/burn-wound-care",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/cardiac-arrest",
+    "destination": "/simulation-library/cardiac-arrest",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/cardiac-tamponade",
+    "destination": "/simulation-library/cardiac-tamponade",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/cardiogenic-shock",
+    "destination": "/simulation-library/cardiogenic-shock",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/cauda-equina-syndrome",
+    "destination": "/simulation-library/cauda-equina-syndrome",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/central-sterile-processing",
+    "destination": "/simulation-library/central-sterile-processing",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/chest-discomfort-with-activity",
+    "destination": "/simulation-library/chest-discomfort-with-activity",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/chest-pain",
+    "destination": "/simulation-library/chest-pain",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/chest-tube-insertion",
+    "destination": "/simulation-library/chest-tube-insertion",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/child-with-ear-pain",
+    "destination": "/simulation-library/child-with-ear-pain",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/clabsi-prevention",
+    "destination": "/simulation-library/clabsi-prevention",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/colostomy-in-vr",
+    "destination": "/simulation-library/colostomy-in-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/crashing-on-a-ventilator",
+    "destination": "/simulation-library/crashing-on-a-ventilator",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/cvc-insertion-assistance",
+    "destination": "/simulation-library/cvc-insertion-assistance",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/cvc-insertion-in-vr",
+    "destination": "/simulation-library/cvc-insertion-in-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/de-escalation-with-dementia",
+    "destination": "/simulation-library/de-escalation-with-dementia",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/delivering-bad-news",
+    "destination": "/simulation-library/delivering-bad-news",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/dental-block",
+    "destination": "/simulation-library/dental-block",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/difficult-airway-vr",
+    "destination": "/simulation-library/difficult-airway-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/digital-arthroplasty",
+    "destination": "/simulation-library/digital-arthroplasty",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/digital-block",
+    "destination": "/simulation-library/digital-block",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/e-fast-for-trauma",
+    "destination": "/simulation-library/e-fast-for-trauma",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ear-assessment",
+    "destination": "/simulation-library/ear-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ecg",
+    "destination": "/simulation-library/ecg",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ed-thoracotomy",
+    "destination": "/simulation-library/ed-thoracotomy",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ekg-vr",
+    "destination": "/simulation-library/ekg-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ems-anaphylaxis",
+    "destination": "/simulation-library/ems-anaphylaxis",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ems-cardiac-arrest",
+    "destination": "/simulation-library/ems-cardiac-arrest",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ems-congestive-heart-failure",
+    "destination": "/simulation-library/ems-congestive-heart-failure",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ems-hypoglycemia",
+    "destination": "/simulation-library/ems-hypoglycemia",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ems-pediatric-drowning",
+    "destination": "/simulation-library/ems-pediatric-drowning",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ems-pediatric-seizure",
+    "destination": "/simulation-library/ems-pediatric-seizure",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ems-stroke",
+    "destination": "/simulation-library/ems-stroke",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ems-triage-vr",
+    "destination": "/simulation-library/ems-triage-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/endotracheal-intubation",
+    "destination": "/simulation-library/endotracheal-intubation",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/extreme-anger-abdominal-pain-de-escalation",
+    "destination": "/simulation-library/extreme-anger-abdominal-pain-de-escalation",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/eye-assessment",
+    "destination": "/simulation-library/eye-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/eye-medications",
+    "destination": "/simulation-library/eye-medications",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/facial-pain-nasal-congestion-and-nasal-discharge",
+    "destination": "/simulation-library/facial-pain-nasal-congestion-and-nasal-discharge",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/fascia-illiaca-block",
+    "destination": "/simulation-library/fascia-illiaca-block",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/febrile-neutropenia-with-sepsis",
+    "destination": "/simulation-library/febrile-neutropenia-with-sepsis",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/fecal-occult-blood-testing",
+    "destination": "/simulation-library/fecal-occult-blood-testing",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/fiberoptic-intubation",
+    "destination": "/simulation-library/fiberoptic-intubation",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/fire-in-operating-room",
+    "destination": "/simulation-library/fire-in-operating-room",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/foley-catheter-insertion-female",
+    "destination": "/simulation-library/foley-catheter-insertion-female",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/goniometry-physical-therapy",
+    "destination": "/simulation-library/goniometry-physical-therapy",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/greater-occipital-nerve-block",
+    "destination": "/simulation-library/greater-occipital-nerve-block",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/head-to-toe-assessment",
+    "destination": "/simulation-library/head-to-toe-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/heat-stroke-with-altered-mental-status",
+    "destination": "/simulation-library/heat-stroke-with-altered-mental-status",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/hemorrhage-control-tccc",
+    "destination": "/simulation-library/hemorrhage-control-tccc",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/hernia-examination",
+    "destination": "/simulation-library/hernia-examination",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/horizontal-suturing",
+    "destination": "/simulation-library/horizontal-suturing",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/hyperkalemia",
+    "destination": "/simulation-library/hyperkalemia",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/implanted-port-access",
+    "destination": "/simulation-library/implanted-port-access",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/increasing-fatigue-with-intermittent-claudication",
+    "destination": "/simulation-library/increasing-fatigue-with-intermittent-claudication",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/inguinal-node-exam",
+    "destination": "/simulation-library/inguinal-node-exam",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/intake-client-interview",
+    "destination": "/simulation-library/intake-client-interview",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/intermittent-palpitations-and-shortness-of-breath",
+    "destination": "/simulation-library/intermittent-palpitations-and-shortness-of-breath",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/intradermal-injection",
+    "destination": "/simulation-library/intradermal-injection",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/intramuscular-injection",
+    "destination": "/simulation-library/intramuscular-injection",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/introduction-to-nrp-equipment",
+    "destination": "/simulation-library/introduction-to-nrp-equipment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/iud-insertion-liletta",
+    "destination": "/simulation-library/iud-insertion-liletta",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/iud-insertion-paragard",
+    "destination": "/simulation-library/iud-insertion-paragard",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/iv-insertion-and-removal",
+    "destination": "/simulation-library/iv-insertion-and-removal",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/iv-piggyback-administration",
+    "destination": "/simulation-library/iv-piggyback-administration",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/iv-push-of-medication",
+    "destination": "/simulation-library/iv-push-of-medication",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/jaw-and-shoulder-assessment",
+    "destination": "/simulation-library/jaw-and-shoulder-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/jones-fracture",
+    "destination": "/simulation-library/jones-fracture",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/knee-arthrocentesis",
+    "destination": "/simulation-library/knee-arthrocentesis",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/lateral-canthotomy",
+    "destination": "/simulation-library/lateral-canthotomy",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/lower-extremity-pulses",
+    "destination": "/simulation-library/lower-extremity-pulses",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/lumbar-puncture",
+    "destination": "/simulation-library/lumbar-puncture",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/male-genitourinary-assessment",
+    "destination": "/simulation-library/male-genitourinary-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/mass-shooting-triage",
+    "destination": "/simulation-library/mass-shooting-triage",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/massive-hemoptysis",
+    "destination": "/simulation-library/massive-hemoptysis",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/mini-infusion-pump",
+    "destination": "/simulation-library/mini-infusion-pump",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/mouth-and-throat-assessment",
+    "destination": "/simulation-library/mouth-and-throat-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/multipatient-in-vr",
+    "destination": "/simulation-library/multipatient-in-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/mvc-pneumothorax-vr",
+    "destination": "/simulation-library/mvc-pneumothorax-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/nasal-airways-insertion",
+    "destination": "/simulation-library/nasal-airways-insertion",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/needle-cricothyroidotomy",
+    "destination": "/simulation-library/needle-cricothyroidotomy",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/neonatal-advanced-airway-insertion",
+    "destination": "/simulation-library/neonatal-advanced-airway-insertion",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/neonatal-resuscitation-in-vr",
+    "destination": "/simulation-library/neonatal-resuscitation-in-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/neuroma-excision",
+    "destination": "/simulation-library/neuroma-excision",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ng-tube-insertion",
+    "destination": "/simulation-library/ng-tube-insertion",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/nose-assessment",
+    "destination": "/simulation-library/nose-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/nrp-equipment-review",
+    "destination": "/simulation-library/nrp-equipment-review",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/nrp-mr-sopa",
+    "destination": "/simulation-library/nrp-mr-sopa",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/obstructive-sleep-apnea-patient-assessment",
+    "destination": "/simulation-library/obstructive-sleep-apnea-patient-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/operating-room-cleaning-vr",
+    "destination": "/simulation-library/operating-room-cleaning-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/oral-airways-in-vr",
+    "destination": "/simulation-library/oral-airways-in-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/oral-medication-administrations",
+    "destination": "/simulation-library/oral-medication-administrations",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/osteoarthritis-assessment",
+    "destination": "/simulation-library/osteoarthritis-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/paracentesis",
+    "destination": "/simulation-library/paracentesis",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/patient-assessment-abdominal-pain",
+    "destination": "/simulation-library/patient-assessment-abdominal-pain",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/patient-assessment-coughing-child",
+    "destination": "/simulation-library/patient-assessment-coughing-child",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/patient-assessment-hypertension",
+    "destination": "/simulation-library/patient-assessment-hypertension",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/patient-assessment-pediatric-adhd",
+    "destination": "/simulation-library/patient-assessment-pediatric-adhd",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/patient-assessment-trauma",
+    "destination": "/simulation-library/patient-assessment-trauma",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/patient-room-cleaning-vr",
+    "destination": "/simulation-library/patient-room-cleaning-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/patient-rounding",
+    "destination": "/simulation-library/patient-rounding",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/patient-safety-room-preparation",
+    "destination": "/simulation-library/patient-safety-room-preparation",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/pediatric-anaphylaxis",
+    "destination": "/simulation-library/pediatric-anaphylaxis",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/pediatric-asthma-exacerbation",
+    "destination": "/simulation-library/pediatric-asthma-exacerbation",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/pediatric-bronchiolitis",
+    "destination": "/simulation-library/pediatric-bronchiolitis",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/pediatric-dka",
+    "destination": "/simulation-library/pediatric-dka",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/pediatric-intraosseous-infusion",
+    "destination": "/simulation-library/pediatric-intraosseous-infusion",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/pediatric-septic-shock",
+    "destination": "/simulation-library/pediatric-septic-shock",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/pediatric-svt-vr",
+    "destination": "/simulation-library/pediatric-svt-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/pericardiocentesis",
+    "destination": "/simulation-library/pericardiocentesis",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/peritonsillar-abscess-needle-aspiration",
+    "destination": "/simulation-library/peritonsillar-abscess-needle-aspiration",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/phlebotomy",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "inactive-scenario",
+    "note": "phlebotomy is active:false; the detail page returns 404. Active slug phlebotomy-2 exists — confirm before using it as the target."
+  },
+  {
+    "source": "/solution/phlebotomy-2",
+    "destination": "/simulation-library/phlebotomy-2",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/physical-therapy-aide",
+    "destination": "/simulation-library/physical-therapy-aide",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/picc-insertion",
+    "destination": "/simulation-library/picc-insertion",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/picc-removal",
+    "destination": "/simulation-library/picc-removal",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/pilonidal-abscess-removal",
+    "destination": "/simulation-library/pilonidal-abscess-removal",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/pneumonia",
+    "destination": "/simulation-library/pneumonia",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/posterior-ekg",
+    "destination": "/simulation-library/posterior-ekg",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/posterior-tibial-nerve-block",
+    "destination": "/simulation-library/posterior-tibial-nerve-block",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/postpartum-hemorrhage",
+    "destination": "/simulation-library/postpartum-hemorrhage",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/preeclampsia-vr",
+    "destination": "/simulation-library/preeclampsia-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/productive-cough-shortness-of-breath-and-fever",
+    "destination": "/simulation-library/productive-cough-shortness-of-breath-and-fever",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ptsd-assessment",
+    "destination": "/simulation-library/ptsd-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/pulmonary-embolism-in-vr",
+    "destination": "/simulation-library/pulmonary-embolism-in-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/punch-biopsy",
+    "destination": "/simulation-library/punch-biopsy",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/radial-pulse",
+    "destination": "/simulation-library/radial-pulse",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/rapid-blood-transfusion",
+    "destination": "/simulation-library/rapid-blood-transfusion",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/rectal-and-postrate-exam",
+    "destination": "/simulation-library/rectal-and-postrate-exam",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/reduction-of-anterior-shoulder-dislocation",
+    "destination": "/simulation-library/reduction-of-anterior-shoulder-dislocation",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/respiratory-function-assessment",
+    "destination": "/simulation-library/respiratory-function-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/right-sided-ekg",
+    "destination": "/simulation-library/right-sided-ekg",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/s-icd-implantation-in-vr",
+    "destination": "/simulation-library/s-icd-implantation-in-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/seizure-in-vr",
+    "destination": "/simulation-library/seizure-in-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/severe-sore-throat",
+    "destination": "/simulation-library/severe-sore-throat",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/shoulder-dystocia-in-vr",
+    "destination": "/simulation-library/shoulder-dystocia-in-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/simple-interrupted-suture",
+    "destination": "/simulation-library/simple-interrupted-suture",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/skin-adhesive-placement-in-vr",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "unknown-solution",
+    "note": "No scenario with slug skin-adhesive-placement-in-vr."
+  },
+  {
+    "source": "/solution/sneezing-congestion-and-itchy-eyes",
+    "destination": "/simulation-library/sneezing-congestion-and-itchy-eyes",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/spine-and-neck-assessment",
+    "destination": "/simulation-library/spine-and-neck-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/st-elevation",
+    "destination": "/simulation-library/st-elevation",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/staple-removal-vr",
+    "destination": "/simulation-library/staple-removal-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/subarachnoid-hemorrhage",
+    "destination": "/simulation-library/subarachnoid-hemorrhage",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/subcutaneous-injection",
+    "destination": "/simulation-library/subcutaneous-injection",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/substance-use-disorder",
+    "destination": "/simulation-library/substance-use-disorder",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/sudden-onset-of-a-visual-disturbance",
+    "destination": "/simulation-library/sudden-onset-of-a-visual-disturbance",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/suicidal-ideation",
+    "destination": "/simulation-library/suicidal-ideation",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/supraglottic-airways",
+    "destination": "/simulation-library/supraglottic-airways",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/supraorbital-nerve-block",
+    "destination": "/simulation-library/supraorbital-nerve-block",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/suprapubic-tube-exchange",
+    "destination": "/simulation-library/suprapubic-tube-exchange",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/surgical-airway",
+    "destination": "/simulation-library/surgical-airway",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/surgical-hand-washing-vr",
+    "destination": "/simulation-library/surgical-hand-washing-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/tachycardia-in-vr",
+    "destination": "/simulation-library/tachycardia-in-vr",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/tachycardia-paramedic",
+    "destination": "/simulation-library/tachycardia-paramedic",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/test-solutions",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "inactive-scenario",
+    "note": "test-solutions is active:false; the detail page returns 404."
+  },
+  {
+    "source": "/solution/thoracentesis",
+    "destination": "/simulation-library/thoracentesis",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/tired-and-fatigued",
+    "destination": "/simulation-library/tired-and-fatigued",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/topical-medication-administration",
+    "destination": "/simulation-library/topical-medication-administration",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/tpn-administration",
+    "destination": "/simulation-library/tpn-administration",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/tracheostomy-care",
+    "destination": "/simulation-library/tracheostomy-care",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/transdermal-medication-administration",
+    "destination": "/simulation-library/transdermal-medication-administration",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/tunneled-vascular-access-placement",
+    "destination": "/simulation-library/tunneled-vascular-access-placement",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/ultrasound-of-patients-bladder",
+    "destination": "/simulation-library/ultrasound-of-patients-bladder",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/urinary-catheter-insertion-male",
+    "destination": "/simulation-library/urinary-catheter-insertion-male",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/urine-midstream-collection",
+    "destination": "/simulation-library/urine-midstream-collection",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/urologic-sepsis-scenario",
+    "destination": "/simulation-library/urologic-sepsis-scenario",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/verbal-de-escalation",
+    "destination": "/simulation-library/verbal-de-escalation",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/verbal-de-escalation-calm-to-angry",
+    "destination": "/simulation-library/verbal-de-escalation-calm-to-angry",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/veteran-assessment",
+    "destination": "/simulation-library/veteran-assessment",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/vr-iv-infiltration",
+    "destination": "/simulation-library/vr-iv-infiltration",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/warfarin-patient",
+    "destination": "/simulation-library/warfarin-patient",
+    "confidence": "high",
+    "method": "solution-slug"
+  },
+  {
+    "source": "/solution/gerd-assessment",
+    "destination": "/simulation-library/patient-assessment-abdominal-pain",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/nebulizer-medication-administration",
+    "destination": "/simulation-library/oral-medication-administrations",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/rectal-and-prostrate-exam",
+    "destination": "/simulation-library/rectal-and-postrate-exam",
+    "confidence": "medium",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/diabetes-assessment",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/arterial-blood-gas-sampling",
+    "destination": "/simulation-library/arterial-blood-gas",
+    "confidence": "medium",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/infant-lumbar-puncture",
+    "destination": "/simulation-library/lumbar-puncture",
+    "confidence": "medium",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/alcohol-withdrawal-seizure",
+    "destination": "/simulation-library/seizure-in-vr",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/dissociative-identity-disorder-assessment",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/domestic-violence-assessment",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/gout-patient-assessment",
+    "destination": "/simulation-library/osteoarthritis-assessment",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/herniated-disc-assessment",
+    "destination": "/simulation-library/spine-and-neck-assessment",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/memory-loss-assessment",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/mental-health-assessment",
+    "destination": "/simulation-library/intake-client-interview",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/patient-consent",
+    "destination": "/simulation-library/intake-client-interview",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/pediatric-sore-throat",
+    "destination": "/simulation-library/severe-sore-throat",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/psychosocial-assessment",
+    "destination": "/simulation-library/intake-client-interview",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/sex-offender-assessment",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solution/taking-sexual-history-with-5ps",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/solutions",
+    "destination": "/simulation-library",
+    "confidence": "high",
+    "method": "section-rename"
+  },
+  {
+    "source": "/sterile-processing-a-crucial-healthcare-procedure",
+    "destination": "/blog/sterile-processing-a-crucial-healthcare-procedure",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/support-staging",
+    "destination": "/",
+    "confidence": "low",
+    "method": "test-page"
+  },
+  {
+    "source": "/tag/acls",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/acls-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/acls-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ai-assessment-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ai-based-patient-assessment",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ai-being",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ai-for-mental-health",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ai-for-patient-assessment",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ai-humans",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ai-in-healthcare-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ai-patient-assessment",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ai-powered-patient-assessment",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ai-powered-virtual-patient",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/allied-healthcare-skills",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/allied-healthcare-training-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/aspiration-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/biopsy-and-aspiration",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/bone-marrow-aspiration",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/bone-marrow-biopsy",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/bone-marrow-biopsy-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/building-muscle-memory",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/building-muscle-memory-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/burn-wound",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/burn-wound-care",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/clinical-judgement",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/clinical-judgement-skills",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/clinical-simulations",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/clinical-simulations-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/colostomy-care",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/colostomy-care-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/control-vr-motion-sickness",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/customize-simulations",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/cvc-insertion",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/cvc-insertion-assistance-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/cvc-insertion-nurse-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/debriefing",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/debriefing-in-simulation-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/digital-training-healthcare",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/diversity",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/diversity-and-inclusion",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ecg-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ecg-practice-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ekg-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/electrophysiology",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/electrophysiology-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/emergency-response",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/emr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ems",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/end-to-end-ai",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/endotracheal-intubation-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/endotracheal-intubation-vr-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/environmental-services",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ep-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/et-intubation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/evs-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/foley-catheter-female",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/foley-catheter-insertion",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/foley-catheter-vr-sim",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/haptic-feedback",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/haptic-feedback-in-healthcare",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/haptic-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/head-to-toe-assessment-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/head-to-toe-assessment-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-procedure-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-simulation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-simulation-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-simulation-library",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-simulation-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-simulations",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-skills",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-training-haptic-feedback",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-training-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/healthcare-vr-simulation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/in-vr-customization",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/inclusion",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/interpersonal-skill",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/interpersonal-skills-in-healthcare",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/interprofessional",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/interprofessional-collaboration",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/intubation-training-for-nurses",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/iud-insertion-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/iud-insertions",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/iuds",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/iv-insertion",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/iv-insertion-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/manikin-or-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/medical-education",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/medical-simulation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/medvr-ed",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/medvr-ed-connect",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/medvr-education",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/mixed-reality",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/mixed-reality-simulations",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/motion-sickness-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/multi-patient",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/multiplayer-real-time",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/multiplayer-virtual-reality",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/multiplayer-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/muscle-memory",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/muscle-memory-in-healthcare",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nclex",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nclex-preparation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nclex-skills",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/neonatal-resuscitation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/neonatal-resuscitation-program",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/neonatal-resuscitation-program-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ng-tube-insertion",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ng-tube-insertion-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/ng-tube-insertion-practice",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nrp-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nurse-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nursing",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nursing-curriculum",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nursing-education",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nursing-exam",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nursing-refresher-course",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nursing-skill",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nursing-skill-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nursing-skills",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nursing-skills-practice",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nursing-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/nursing-virtual-reality",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/open-scenario",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/open-scenario-assessment",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/open-scenario-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/open-scenario-vr-assessment",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/operating-room-cleaning",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/or-cleaning",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/or-cleaning-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/oral-medication-administration",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/patient-assessment",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/patient-education",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/patient-room-cleaning",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/patient-room-cleaning-vr-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/patient-safety",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/patient-safety-simulation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/phlebotomy",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/phlebotomy-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/physical-therapy-aide",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/physical-therapy-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/picc-insertion",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/picc-insertion-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/postpartum-hemorrhage-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/pph-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/practice-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/practice-phlebotomy-skills-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/pta",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/pta-training-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/rapid-cycle-deliberate-practice",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/rcdp",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/serious-games",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/serious-games-healthcare",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/simulation-library",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/simulation-partnership",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/simulation-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/simulation-training-debriefing",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/skills-in-healthcare",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/soft-skills-in-healthcare",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/solve-vr-motions-sickness",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/sterile-processin-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/sterile-processing-practice",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/sterile-processing-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/surgical-education",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/surgical-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/trach-care",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/tracheostomy-care",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/train-in-vr",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/transform-medical-education",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/virtual-reality",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/virtual-reality-medical-simulations",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/virtual-reality-simulations",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-assessement",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-based-simulation-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-customization",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-healthcare",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-healthcare-simulation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-healthcare-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-implementation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-implementation-finding",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-in-healthcare",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-manikin",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-medical-simulation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-multiplayer",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-nursing-curriculum",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-nursing-education",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-nursing-simulation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-nursing-skill",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-nursing-skills",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-nursing-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-pph",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-simulation",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-simulation-foley-catheter",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-simulation-healthcare",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-simulation-iv-insertion",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-simulation-library",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-simulation-ng-tube",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-simulation-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-simulation-training-in-healthcare",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-simulations",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/vr-training-in-phlebotomy",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/xr-simulations",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/tag/xr-training",
+    "destination": "/blog",
+    "confidence": "low",
+    "method": "tag-fallback"
+  },
+  {
+    "source": "/test",
+    "destination": "/",
+    "confidence": "low",
+    "method": "test-page"
+  },
+  {
+    "source": "/test-page",
+    "destination": "/",
+    "confidence": "low",
+    "method": "test-page"
+  },
+  {
+    "source": "/test-page-2",
+    "destination": "/",
+    "confidence": "low",
+    "method": "test-page"
+  },
+  {
+    "source": "/texas-childrens-partners-with-medvr-ed-to-roll-out-vr-training",
+    "destination": "/blog/texas-childrens-partners-with-medvr-ed-to-roll-out-vr-training",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/the-medvr-education-platform",
+    "destination": "/xr-platform",
+    "confidence": "high",
+    "method": "rename"
+  },
+  {
+    "source": "/the-what-and-why-of-an-electrocardiogram",
+    "destination": "/blog/the-what-and-why-of-an-electrocardiogram",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/training-for-neonatal-resuscitation-program-in-vr",
+    "destination": "/blog/training-for-neonatal-resuscitation-program-in-vr",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/types-of-xr-medical-simulations",
+    "destination": "/blog/types-of-xr-medical-simulations",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/university-of-utah-and-medvr-education-partner-to-create-iud-insertion-vr-simulation-training",
+    "destination": "/blog/university-of-utah-and-medvr-education-partner-to-create-iud-insertion-vr-simulation-training",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/ut-southwestern-and-medvr-education-revolutionize-evs-training-with-vr",
+    "destination": "/blog/ut-southwestern-and-medvr-education-revolutionize-evs-training-with-vr",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/virtual-reality-medical-simulations",
+    "destination": "/blog/virtual-reality-medical-simulations",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/vr-nursing-skill-training-to-overcome-nursing-education-challenges",
+    "destination": "/blog/vr-nursing-skill-training-to-overcome-nursing-education-challenges",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/vr-nursing-skills",
+    "destination": "/for-universities",
+    "confidence": "low",
+    "method": "faq-fallback",
+    "note": "Old page title is Frequently Asked Questions. No standalone FAQ was migrated; For Universities has an FAQ section."
+  },
+  {
+    "source": "/vr-open-scenario-assessments-for-healthcare-training",
+    "destination": "/blog/vr-open-scenario-assessments-for-healthcare-training",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/vr-simulation",
+    "destination": "/blog/vr-simulation-for-central-venous-cather-insertion",
+    "confidence": "high",
+    "method": "existing-wp-redirect",
+    "note": "WordPress already 301s this path to that post."
+  },
+  {
+    "source": "/vr-simulation-for-central-venous-cather-insertion",
+    "destination": "/blog/vr-simulation-for-central-venous-cather-insertion",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/vr-simulation-training-connecting-the-real-with-the-virtual",
+    "destination": "/blog/vr-simulation-training-connecting-the-real-with-the-virtual",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/vr-simulations-for-rapid-cycle-deliberate-practice",
+    "destination": "/blog/vr-simulations-for-rapid-cycle-deliberate-practice",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/what-makes-virtual-reality-so-popular-in-clinical-education",
+    "destination": "/blog/what-makes-virtual-reality-so-popular-in-clinical-education",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/why-use-vr-for-acls-training",
+    "destination": "/blog/why-use-vr-for-acls-training",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/xr-in-healthcare-for-effective-and-engaging-training",
+    "destination": "/blog/xr-in-healthcare-for-effective-and-engaging-training",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/xr-nursing-curriculum",
+    "destination": "/for-universities",
+    "confidence": "medium",
+    "method": "curriculum-to-universities",
+    "note": "Old curriculum landing page. Closest current page is For Universities."
+  },
+  {
+    "source": "/xr-training-enhancing-surgical-education",
+    "destination": "/blog/xr-training-enhancing-surgical-education",
+    "confidence": "high",
+    "method": "blog-slug"
+  },
+  {
+    "source": "/marketplace_category/air-paramedic",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/airway-management-collection",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/allied-healthcare",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/critical-care-collection",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/emergency-collection",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/ems-collection",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/environmental-services",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/essentials-collection",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/head-to-toe-assessment",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/medication-administration",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/mental-health-treatment",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/oncology-collection",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/patient-assessment",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/pediatric-collection",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/perinatal-collection",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/regional-anesthesia",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/surgical-collection",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/marketplace_category/tactical-combat-casualty-care",
+    "destination": "/simulation-library",
+    "confidence": "low",
+    "method": "taxonomy-to-hub"
+  },
+  {
+    "source": "/ai-based-patient-assessment",
+    "destination": "/ai-humans",
+    "confidence": "high",
+    "method": "manual-qa-fix"
+  },
+  {
+    "source": "/phlebotomy",
+    "destination": "/simulation-library/phlebotomy-2",
+    "permanent": true
+  },
+  {
+    "source": "/solution/phlebotomy",
+    "destination": "/simulation-library/phlebotomy-2",
+    "permanent": true
+  }
+]

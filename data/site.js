@@ -10,7 +10,7 @@ export const siteConfig = {
     "MedVR Education - World's largest XR healthcare simulation library for nursing programs and hospital systems.",
   url: 'https://medvr.education',
   logo: '/logos/brand-nav.webp',
-  logoWhite: 'https://medvr.education/wp-content/uploads/2025/12/MedVR-Logo_White_R-1-scaled.png',
+  logoWhite: 'https://pub-6a51b5ce3f48426d85ef47ad3122e7dc.r2.dev/wp-content/uploads/2025/12/MedVR-Logo_White_R-1-scaled.png',
   contact: {
     phone: '517-213-9447',
     email: 'support@medvr.education',
@@ -60,7 +60,7 @@ export const footerColumns = [
   },
 ];
 
-const CDN = 'https://medvr.education/wp-content/cache/wpspeed/images';
+const CDN = 'https://pub-6a51b5ce3f48426d85ef47ad3122e7dc.r2.dev/wp-content/cache/wpspeed/images';
 
 export const partnerLogos = [
   { alt: 'UCLA', src: `${CDN}/3baeca151827676965700a285101466e431ff79e.webp` },
@@ -73,7 +73,7 @@ export const partnerLogos = [
   { alt: 'UT Southwestern', src: `${CDN}/66127c2a38948543130bdda39bbcb327a556f4bf.webp` },
   { alt: 'Texas Health', src: `${CDN}/f77df4168d928878078a499ec8206a9658fb4174.webp` },
   { alt: 'Compass Group', src: `${CDN}/92620821c85023764411d146d56b4f62197e40b9.webp` },
-  { alt: 'Mount Sinai', src: 'https://medvr.education/wp-content/uploads/2022/03/mount-sinai-500.png' },
+  { alt: 'Mount Sinai', src: 'https://pub-6a51b5ce3f48426d85ef47ad3122e7dc.r2.dev/wp-content/uploads/2022/03/mount-sinai-500.png' },
   { alt: 'Kennesaw State', src: `${CDN}/7eb0972c6211de1065f321a194d5a92b71d3a69c.webp` },
   { alt: 'University of Utah', src: `${CDN}/6383f9c7b97af0d3dab7bb26f980c98ee07d7b74.webp` },
   { alt: 'Heart Rhythm Society', src: `${CDN}/1ec78f84dcef50819813058448a604f54f0e6d71.webp` },
@@ -87,7 +87,7 @@ export const partnerLogos = [
   { alt: 'Concept Manufacturing', src: `${CDN}/c6f98accf8d84c410fd0b42dee1fda267928da89.webp` },
   { alt: 'VR Simulation', src: `${CDN}/18b6109a7e460d11a5ac815e4056a25b23b2ab53.webp` },
   { alt: 'VR Nursing', src: `${CDN}/ae3ab34996df0b2d572b1143239678cb3df78a67.webp` },
-  { alt: 'UNC', src: 'https://medvr.education/wp-content/uploads/2024/02/UNC-logo.png' },
+  { alt: 'UNC', src: 'https://pub-6a51b5ce3f48426d85ef47ad3122e7dc.r2.dev/wp-content/uploads/2024/02/UNC-logo.png' },
   { alt: 'Virtual Med', src: `${CDN}/abc2318fb90d5b8a2b864b3315fdd0249fe0d16e.webp` },
   { alt: 'Boston Scientific', src: `${CDN}/10cde3ce5a1db72b236a38aa383ce01ffc6b0ead.webp` },
   { alt: 'Newbridge', src: `${CDN}/1f0f5bde294fad614c531e35a6effd295a215507.webp` },
@@ -97,8 +97,8 @@ export const partnerLogos = [
   { alt: 'LMU', src: `${CDN}/3f96b8d50d6f8d9d6de1af5223debb54bbb1e3b3.webp` },
   { alt: 'Ithaca College', src: `${CDN}/5dffdf0ae18500851f37c5ce0bc06d8711e9c8e2.webp` },
   { alt: 'Niagara College', src: `${CDN}/77afea1754bfc05b0290c6c9810ce4d3a092a2eb.webp` },
-  { alt: 'University of Texas', src: 'https://medvr.education/wp-content/uploads/2025/10/UniversityofTexas.webp' },
-  { alt: 'Des Moines University', src: 'https://medvr.education/wp-content/uploads/2025/10/DesMoinesUniversity.webp' },
+  { alt: 'University of Texas', src: 'https://pub-6a51b5ce3f48426d85ef47ad3122e7dc.r2.dev/wp-content/uploads/2025/10/UniversityofTexas.webp' },
+  { alt: 'Des Moines University', src: 'https://pub-6a51b5ce3f48426d85ef47ad3122e7dc.r2.dev/wp-content/uploads/2025/10/DesMoinesUniversity.webp' },
 ];
 
 export const assets = { CDN };

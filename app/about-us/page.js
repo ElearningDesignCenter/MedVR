@@ -2,24 +2,33 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import TeamGrid from '@/components/about/TeamGrid';
+import JsonLd from '@/components/seo/JsonLd';
 import { getTeamCollection } from '@/lib/mongodb/collections';
 import { beliefs } from '@/data/about';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import '@/styles/pages/about.css';
 
 export const revalidate = 60;
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'About MedVR Education | VR Healthcare Innovators',
   description: 'About MedVR Education and its team. Know about our shared beliefs.',
-};
+  path: '/about-us',
+  image: '/assets/medvr/uploads/2021-06-aboutBanner-v7.webp',
+});
 
 export default async function AboutPage() {
   // Fetch active team members from MongoDB sorted by order
-  const collection   = await getTeamCollection();
-  const teamMembers  = await collection
-    .find({ active: { $ne: false } })
-    .sort({ order: 1 })
-    .toArray();
+  let teamMembers = [];
+  try {
+    const collection = await getTeamCollection();
+    teamMembers = await collection
+      .find({ active: { $ne: false } })
+      .sort({ order: 1 })
+      .toArray();
+  } catch (err) {
+    console.error('[about-us] team lookup failed:', err.message);
+  }
 
   // Normalize _id to string so it can be passed to client component
   const members = teamMembers.map(({ _id, ...m }) => ({
@@ -33,11 +42,15 @@ export default async function AboutPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'About Us', path: '/about-us' },
+      ])} />
       {/* ── Hero ──────────────────────────────────────────── */}
       <section className="ab-hero">
         <div className="ab-hero-img-wrap">
           <Image
-            src="https://medvr.education/wp-content/uploads/2021/06/aboutBanner-v7.jpeg"
+            src="/assets/medvr/uploads/2021-06-aboutBanner-v7.webp"
             alt="MedVR Education team"
             fill priority
             className="ab-hero-img"
@@ -67,7 +80,7 @@ export default async function AboutPage() {
           </div>
           <div className="ab-mission-divider" />
           <div className="ab-mission-stat">
-            <span className="ab-mission-stat-value">208+</span>
+            <span className="ab-mission-stat-value">300+</span>
             <span className="ab-mission-stat-label">Clinical Scenarios</span>
           </div>
           <div className="ab-mission-divider" />

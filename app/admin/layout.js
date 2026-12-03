@@ -9,7 +9,10 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth/options';
 import '@/styles/admin/layout.css';
 
-export const metadata = { title: 'Admin | MedVR Education' };
+export const metadata = {
+  title: 'Admin | MedVR Education',
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({ children }) {
   const session = await getServerSession(authOptions);

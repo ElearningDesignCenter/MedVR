@@ -4,24 +4,51 @@ import { headers } from 'next/headers';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ScrollReveal from '@/components/ui/ScrollReveal';
+import JsonLd from '@/components/seo/JsonLd';
 import { siteConfig } from '@/data/site';
+import { GoogleAnalytics } from '@next/third-parties/google';
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+  isNonProductionHost,
+  organizationJsonLd,
+  websiteJsonLd,
+} from '@/lib/seo';
 import '@/styles/global.css';
 
-export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url),
-  title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  openGraph: {
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+export async function generateMetadata() {
+  const headerList = await headers();
+  const host = headerList.get('host') || '';
+  const noindex = isNonProductionHost(host);
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: `${siteConfig.name} | ${siteConfig.tagline}`,
+      template: `%s | ${siteConfig.name}`,
+    },
     description: siteConfig.description,
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    type: 'website',
-  },
-};
+    applicationName: siteConfig.name,
+    authors: [{ name: siteConfig.name, url: SITE_URL }],
+    robots: noindex
+      ? { index: false, follow: false, googleBot: { index: false, follow: false } }
+      : { index: true, follow: true },
+    openGraph: {
+      title: `${siteConfig.name} | ${siteConfig.tagline}`,
+      description: siteConfig.description,
+      url: SITE_URL,
+      siteName: siteConfig.name,
+      type: 'website',
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${siteConfig.name} | ${siteConfig.tagline}`,
+      description: siteConfig.description,
+      images: [DEFAULT_OG_IMAGE.url],
+    },
+  };
+}
 
 export const viewport = {
   width: 'device-width',
@@ -56,12 +83,14 @@ export default async function RootLayout({ children }) {
           children
         ) : (
           <>
+            <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
             <Navbar />
             <main id="main">{children}</main>
             <Footer />
             <ScrollReveal />
           </>
         )}
+         <GoogleAnalytics gaId="G-PCEMTE9SYD" />
       </body>
     </html>
   );

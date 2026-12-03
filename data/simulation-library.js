@@ -5,7 +5,7 @@
 
 export const heroData = {
   eyebrow: 'Simulation Library',
-  headline: '200+ Scenarios.',
+  headline: '300+ Scenarios.',
   headlineAccent: 'Every Skill Your Learners Need.',
   description:
     'The world\'s largest XR healthcare simulation library, 18 clinical specialty categories, updated monthly. Built for nursing programs, hospital systems, and allied health.',
@@ -14,7 +14,7 @@ export const heroData = {
 };
 
 export const libraryStats = [
-  { value: '200+', label: 'Clinical Scenarios' },
+  { value: '300+', label: 'Clinical Scenarios' },
   { value: '18',   label: 'Specialty Categories' },
   { value: '50+',  label: 'Partner Institutions' },
   { value: '35+', label: 'New Scenarios Annually' },
@@ -35,10 +35,11 @@ export const categories = [
   { id: 'essentials',    label: 'Essentials',                 icon: 'fa-clipboard-check',    count: 20,  tone: 'green' },
   { id: 'allied-health', label: 'Allied Health',              icon: 'fa-people-group',      count: 15,  tone: 'green' },
   { id: 'ems',           label: 'EMS',                        icon: 'fa-ambulance',          count: 11,  tone: 'red' },
-  { id: 'airway',        label: 'Airway Management',          icon: 'fa-lungs',              count: 13,  tone: 'blue' },
-  { id: 'medication',    label: 'Medication Admin',           icon: 'fa-pills',              count: 12,  tone: 'green' },
-  { id: 'tactical',      label: 'Tactical Combat Care',       icon: 'fa-shield-halved',      count: 7,   tone: 'navy' },
-  { id: 'environmental', label: 'Environmental Services',     icon: 'fa-broom',              count: 6,   tone: 'teal' },
+  { id: 'airway-management', label: 'Airway Management',          icon: 'fa-lungs',              count: 13,  tone: 'blue' },
+  { id: 'medication-administration', label: 'Medication Admin',           icon: 'fa-pills',              count: 12,  tone: 'green' },
+  { id: 'tccc',          label: 'Tactical Combat Care',       icon: 'fa-shield-halved',      count: 7,   tone: 'navy' },
+  { id: 'environmental-services', label: 'Environmental Services',     icon: 'fa-broom',              count: 6,   tone: 'teal' },
+  { id: 'head-to-toe-assessment', label: 'Head-to-Toe Assessment', icon: 'fa-user-doctor', count: 0,   tone: 'teal' },
 ];
 
 export const scenarios = [

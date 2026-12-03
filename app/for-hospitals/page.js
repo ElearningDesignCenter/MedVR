@@ -15,13 +15,17 @@ import Testimonials from '@/components/home/Testimonials';
 import Stats from '@/components/home/Stats';
 import FaqAccordion from '@/components/for-universities/FaqAccordion';
 import CtaBand from '@/components/ui/CtaBand';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import '@/styles/pages/for-hospitals.css';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'For Hospitals | VR Simulation for Clinical Workforce Training',
   description:
     'Standardize clinical skills and accelerate workforce readiness. 200+ immersive VR scenarios with AI-powered performance reporting. Integrates with HealthStream and Cornerstone.',
-};
+  path: '/for-hospitals',
+  image: '/for-hospitals1.webp',
+});
 
 /* ─────────────────────────────────────────────────────────────
    HERO
@@ -145,9 +149,6 @@ function Solutions() {
                   </li>
                 ))}
               </ul>
-              <Link href={card.link.href} className="seg-link">
-                {card.link.label} <i className="fa-solid fa-arrow-right" />
-              </Link>
             </div>
           </div>
         </div>
@@ -267,15 +268,12 @@ function Assessment() {
                 <li key={i}><i className="fa-solid fa-circle-check" /> {f}</li>
               ))}
             </ul>
-            <Link href={assessmentData.link.href} className="link-more">
-              {assessmentData.link.label} <i className="fa-solid fa-arrow-right" />
-            </Link>
           </div>
 
           {/* Right: placeholder for XR platform screenshot per feedback */}
           <div className="reveal from-r">
             <div className="xr-screenshot-placeholder">
-              <img src="https://medvr.education/wp-content/uploads/2022/09/why-medvr-education.png" alt="XR Platform Screenshot" loading="lazy" />
+              <img src="/assets/medvr/uploads/2022-09-why-medvr-education.webp" alt="XR Platform Screenshot" loading="lazy" />
             </div>
           </div>
 
@@ -379,6 +377,10 @@ function Faq() {
 export default function ForHospitalsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'For Hospitals', path: '/for-hospitals' },
+      ])} />
       <Hero />
       <ProblemStrip />
       <Solutions />

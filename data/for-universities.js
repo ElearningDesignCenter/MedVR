@@ -10,7 +10,7 @@ export const heroData = {
   headline: 'Students Need Hundreds of Clinical Hours.',
   headlineAccent: 'Simulation Can Cover Up to 50% of it.',
   description:
-    'Provide your learners with unlimited access to hundreds of NCLEX-aligned VR simulations that support consistent skills development wherever learning takes place. Reduce scheduling constraints, expand hands-on practice opportunities, and lessen reliance on physical simulation labs and mannequin maintenance - allowing faculty to focus more on teaching and learner assessment.',
+    'Provide your learners with unlimited access to hundreds of VR simulations that support consistent skills development wherever learning takes place. Reduce scheduling constraints, expand hands-on practice opportunities, and lessen reliance on physical simulation labs and mannequin maintenance - allowing faculty to focus more on teaching and learner assessment.',
   primaryCta: { label: 'Book a 30-Min Faculty Demo', href: 'https://calendly.com/m-laduke/30min', icon: 'fa-calendar' },
   secondaryCta: { label: 'Download NCLEX Alignment Guide', href: '#', icon: 'fa-file-arrow-down' },
 };
@@ -76,7 +76,7 @@ export const solutionsData = {
         'Self-guided and instructor-led learning with automated performance assessment',
         'Learning objectives aligned with clinical education best practices',
       ],
-      link: { label: 'Explore Nursing Simulations', href: '#' },
+      link: { label: 'Explore Nursing Simulations', href: '/simulation-library' },
       dark: true,
     },
     // {

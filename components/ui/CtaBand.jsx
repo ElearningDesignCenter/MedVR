@@ -10,7 +10,7 @@ import { getSettings } from '@/lib/getSettings';
 export default async function CtaBand({
   title,
   body,
-  primary,
+  primary = { label: 'Book a Demo', href: 'https://calendly.com/m-laduke/30min' },
   secondary = { label: 'Download Outcomes Study', href: '/research' },
 }) {
   const settings = await getSettings();

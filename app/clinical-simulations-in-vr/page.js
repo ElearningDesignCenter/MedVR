@@ -1,12 +1,16 @@
 // app/clinical-simulations-in-vr/page.js
 import EditorialLayout from '@/components/editorial/EditorialLayout';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import '@/styles/pages/editorial.css';
 
-export const metadata = {
-  title: 'Clinical Simulations in VR | MedVR Education',
+export const metadata = pageMetadata({
+  title: 'Clinical Simulations in VR',
   description:
     'Discover how Clinical Simulations in VR improve healthcare training using risk-free environments to build skills, enhance patient care, and boost performance.',
-};
+  path: '/clinical-simulations-in-vr',
+  image: 'https://pub-6a51b5ce3f48426d85ef47ad3122e7dc.r2.dev/wp-content/uploads/2022/01/IV-inf-L1.jpg',
+});
 
 const FOOTER_LINKS = [
   { label: 'VR Simulation', href: '/why-train-with-vr-simulations' },
@@ -16,10 +20,15 @@ const FOOTER_LINKS = [
 
 export default function ClinicalSimulationsInVRPage() {
   return (
+    <>
+    <JsonLd data={breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Clinical Simulations in VR', path: '/clinical-simulations-in-vr' },
+    ])} />
     <EditorialLayout
       meta={{ h1: 'What Are Clinical Simulations in Virtual Reality?' }}
       hero={{
-        image: 'https://medvr.education/wp-content/uploads/2022/01/IV-inf-L1.jpg',
+        image: 'https://pub-6a51b5ce3f48426d85ef47ad3122e7dc.r2.dev/wp-content/uploads/2022/01/IV-inf-L1.jpg',
         imageAlt: 'Clinical Simulations in VR',
         intro: [
           'Clinical simulations in virtual reality (VR) are immersive, computer-generated training experiences that replicate real-world healthcare environments and clinical scenarios. These simulations place learners inside realistic medical settings where they can interact with virtual patients, medical equipment, and clinical teams in real time.',
@@ -35,7 +44,7 @@ export default function ClinicalSimulationsInVRPage() {
         },
         {
           h3: 'Applications of Clinical Simulations in Virtual Reality',
-          image: 'https://medvr.education/wp-content/uploads/2025/12/Virtual-medical1.png',
+          image: '/assets/medvr/uploads/2025-12-Virtual-medical1.webp',
           imageAlt: 'Applications of Clinical Simulations in VR',
           intro: [
             'Clinical simulation in VR is applicable across nearly every healthcare discipline. It allows professionals to sharpen technical skills, improve clinical judgment, and build confidence while adapting to the increasing demands of modern healthcare. Key areas of application include:',
@@ -56,7 +65,7 @@ export default function ClinicalSimulationsInVRPage() {
         },
         {
           h3: 'Benefits of Clinical Simulations in Virtual Reality',
-          image: 'https://medvr.education/wp-content/uploads/2025/12/Virtual-medical2.png',
+          image: '/assets/medvr/uploads/2025-12-Virtual-medical2.webp',
           imageAlt: 'Benefits of Clinical Simulations in VR',
           intro: [
             'Clinical simulations in VR create realistic healthcare environments where learners can repeatedly practice skills with virtual patients under true-to-life conditions. Key benefits include:',
@@ -73,7 +82,7 @@ export default function ClinicalSimulationsInVRPage() {
         },
         {
           h3: 'Types of Clinical Simulations in Virtual Reality',
-          image: 'https://medvr.education/wp-content/uploads/2025/12/Virtual-medical3.png',
+          image: '/assets/medvr/uploads/2025-12-Virtual-medical3.webp',
           imageAlt: 'Types of Clinical Simulations in VR',
           intro: [
             'Healthcare training demands vary widely by role, specialty, and clinical responsibility. VR simulations can be tailored to support each of these needs through specialized simulation types that align with specific learning objectives and professional requirements.',
@@ -142,7 +151,7 @@ export default function ClinicalSimulationsInVRPage() {
         },
         {
           h3: 'The Future of Healthcare Training with VR',
-          image: 'https://medvr.education/wp-content/uploads/2025/12/Virtual-medical3.png',
+          image: '/assets/medvr/uploads/2025-12-Virtual-medical3.webp',
           imageAlt: 'Future of Healthcare Training with VR',
           intro: [
             'In healthcare, effective training is not optional, it is essential for patient safety and quality outcomes. Clinical simulation in VR provides a powerful platform for learners to practice, refine, and master critical skills before they are applied in real clinical settings.',
@@ -161,5 +170,6 @@ export default function ClinicalSimulationsInVRPage() {
       ]}
       footerLinks={FOOTER_LINKS}
     />
+    </>
   );
 }

@@ -1,11 +1,19 @@
 'use client';
 /**
  * components/blog/BlogPostBody.jsx
- * Renders Sanity Portable Text - handles [Image: url] pattern from WP migration.
+ * Renders Sanity Portable Text, including migrated [Image: url] lines
+ * and native Sanity image blocks.
  */
 
 import Image from 'next/image';
 import Link from 'next/link';
+import {
+  DEFAULT_IMAGE_SIZE,
+  blockImagePlaceholder,
+  canUseNextImage,
+  resolveAlt,
+  sanityImageSource,
+} from '@/lib/blog-images';
 
 function renderMark(mark, children) {
   switch (mark) {
@@ -38,30 +46,46 @@ function renderSpan(span, markDefs = []) {
   return result;
 }
 
-// Detect [Image: url] pattern from WP migration
-function extractImageUrl(text) {
-  const match = text?.match(/^\[Image:\s*(https?:\/\/[^\]]+)\]$/);
-  return match ? match[1] : null;
+function BodyFigure({ src, alt, width, height, caption }) {
+  const w = width || DEFAULT_IMAGE_SIZE.width;
+  const h = height || DEFAULT_IMAGE_SIZE.height;
+  const optimized = canUseNextImage(src);
+
+  return (
+    <figure className="bpb-figure">
+      <div className="bpb-frame" style={{ aspectRatio: `${w} / ${h}` }}>
+        {optimized ? (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="(max-width: 900px) 100vw, 720px"
+            className="bpb-img"
+          />
+        ) : (
+          <img src={src} alt={alt} className="bpb-img" loading="lazy" decoding="async" />
+        )}
+      </div>
+      {caption ? <figcaption className="bpb-caption">{caption}</figcaption> : null}
+    </figure>
+  );
 }
 
-function renderBlock(block, i) {
+function renderBlock(block, i, ctx) {
   const { style = 'normal', children = [], markDefs = [] } = block;
+  const placeholder = blockImagePlaceholder(block);
 
-  // Check if entire block is an image placeholder
-  if (children.length === 1) {
-    const imgUrl = extractImageUrl(children[0]?.text);
-    if (imgUrl) {
-      return (
-        <figure key={i} className="bpb-figure">
-          <img
-            src={imgUrl}
-            alt=""
-            style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block' }}
-            loading="lazy"
-          />
-        </figure>
-      );
-    }
+  if (placeholder) {
+    const measured = ctx.imageSizes?.[placeholder.url];
+    return (
+      <BodyFigure
+        key={i}
+        src={placeholder.url}
+        alt={resolveAlt(placeholder.alt, ctx.imageAlt)}
+        width={measured?.width}
+        height={measured?.height}
+      />
+    );
   }
 
   const content = children.map((span, j) => (
@@ -95,7 +119,7 @@ function groupBlocks(blocks) {
   return groups;
 }
 
-export default function BlogPostBody({ body }) {
+export default function BlogPostBody({ body, imageAlt = '', imageSizes = {} }) {
   if (!body || body.length === 0) {
     return (
       <article className="bpb-article">
@@ -105,6 +129,7 @@ export default function BlogPostBody({ body }) {
   }
 
   const groups = groupBlocks(body);
+  const ctx = { imageAlt, imageSizes };
 
   return (
     <article className="bpb-article">
@@ -115,7 +140,7 @@ export default function BlogPostBody({ body }) {
             <Tag key={i} className={`bpb-${group.list.type === 'bullet' ? 'ul' : 'ol'}`}>
               {group.list.items.map((item, j) => (
                 <li key={j} className="bpb-li">
-                  {renderBlock(item, j)}
+                  {renderBlock(item, j, ctx)}
                 </li>
               ))}
             </Tag>
@@ -123,23 +148,21 @@ export default function BlogPostBody({ body }) {
         }
 
         const block = group.block;
-
-        // Sanity native image block
-        if (block._type === 'image' && block.asset) {
+        const native = sanityImageSource(block);
+        if (native) {
           return (
-            <figure key={i} className="bpb-figure">
-              <img
-                src={block.alt || ''}
-                alt={block.alt || ''}
-                style={{ width: '100%', height: 'auto', borderRadius: 8 }}
-                loading="lazy"
-              />
-              {block.caption && <figcaption className="bpb-caption">{block.caption}</figcaption>}
-            </figure>
+            <BodyFigure
+              key={i}
+              src={native.src}
+              alt={resolveAlt(native.alt, imageAlt)}
+              width={native.width}
+              height={native.height}
+              caption={native.caption}
+            />
           );
         }
 
-        return renderBlock(block, i);
+        return renderBlock(block, i, ctx);
       })}
     </article>
   );

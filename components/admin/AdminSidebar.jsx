@@ -28,6 +28,7 @@ const navItems = [
       { href: '/admin/simulation-library', icon: 'fa-vr-cardboard', label: 'Simulations' },
       { href: '/admin/team', icon: 'fa-users', label: 'Team' },
       { href: '/admin/studio', icon: 'fa-paintbrush', label: 'Sanity Studio' },
+      { href: '/admin/media', icon: 'fa-photo-film', label: 'Media Library' },
     ],
   },
   {

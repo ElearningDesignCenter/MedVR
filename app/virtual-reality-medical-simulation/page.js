@@ -1,12 +1,16 @@
 // app/virtual-reality-medical-simulation/page.js
 import EditorialLayout from '@/components/editorial/EditorialLayout';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import '@/styles/pages/editorial.css';
 
-export const metadata = {
-  title: 'Virtual Reality Medical Simulation and Healthcare Training | MedVR Education',
+export const metadata = pageMetadata({
+  title: 'Virtual Reality Medical Simulation and Healthcare Training',
   description:
     'Virtual Reality Medical Simulation training is cost-effective, repeatable, risk-free, not bound by time or location, and has no recurring costs attached.',
-};
+  path: '/virtual-reality-medical-simulation',
+  image: '/assets/medvr/uploads/2025-12-medical-simulation.webp',
+});
 
 const FOOTER_LINKS = [
   { label: 'VR Simulation', href: '/why-train-with-vr-simulations' },
@@ -16,10 +20,15 @@ const FOOTER_LINKS = [
 
 export default function VRMedicalSimulationPage() {
   return (
+    <>
+    <JsonLd data={breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Virtual Reality Medical Simulation', path: '/virtual-reality-medical-simulation' },
+    ])} />
     <EditorialLayout
       meta={{ h1: 'Virtual Reality Medical Simulation' }}
       hero={{
-        image: 'https://medvr.education/wp-content/uploads/2025/12/medical-simulation.jpg',
+        image: '/assets/medvr/uploads/2025-12-medical-simulation.webp',
         imageAlt: 'VR Medical Simulation',
         intro: [
           'Virtual Reality (VR) medical simulation is one of the most effective and scalable methods for developing clinical skills in modern healthcare education. Because patient safety is paramount, hands-on practice in controlled, risk-free environments is essential. While traditional tools such as mannequins and cadavers continue to play an important role, VR medical simulation is transforming how healthcare professionals are trained, improving access, standardization, and learning outcomes.',
@@ -29,7 +38,7 @@ export default function VRMedicalSimulationPage() {
       sections={[
         {
           h3: 'Applications of Virtual Reality Medical Simulation',
-          image: 'https://medvr.education/wp-content/uploads/2025/12/Virtual-medical1.png',
+          image: '/assets/medvr/uploads/2025-12-Virtual-medical1.webp',
           imageAlt: 'Applications of VR Medical Simulation',
           intro: [
             'VR medical simulation can be applied across nearly every department in a healthcare system. It supports skill development, confidence building, and competency validation while addressing growing workforce demands and training constraints.',
@@ -67,7 +76,7 @@ export default function VRMedicalSimulationPage() {
         },
         {
           h3: 'Why Virtual Reality Medical Simulation Matters',
-          image: 'https://medvr.education/wp-content/uploads/2025/12/Virtual-medical2.png',
+          image: '/assets/medvr/uploads/2025-12-Virtual-medical2.webp',
           imageAlt: 'Why VR Medical Simulation Matters',
           intro: [
             'Clinical simulation is the cornerstone of effective healthcare training, yet traditional simulation is resource-intensive, costly, and often limited by space, staffing, and scheduling. VR medical simulation overcomes these barriers by offering:',
@@ -86,7 +95,7 @@ export default function VRMedicalSimulationPage() {
         },
         {
           h3: 'Advancing Healthcare Training with VR',
-          image: 'https://medvr.education/wp-content/uploads/2025/12/Virtual-medical3.png',
+          image: '/assets/medvr/uploads/2025-12-Virtual-medical3.webp',
           imageAlt: 'Advancing Healthcare Training with VR',
           intro: [
             'Virtual reality medical simulation enables healthcare institutions to deliver standardized, high-quality training at scale. By combining immersive environments, repeatable practice, and objective performance assessment, VR helps learners build both technical competence and clinical confidence.',
@@ -96,5 +105,6 @@ export default function VRMedicalSimulationPage() {
       ]}
       footerLinks={FOOTER_LINKS}
     />
+    </>
   );
 }

@@ -629,6 +629,8 @@
 
 
 /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+
+/* ── 1024px: multi-col → 2-col (gradual collapse) ───────────── */
 @media (max-width: 1024px) {
   .hero-2col    { grid-template-columns: 1fr; gap: 36px; }
   .seg-cards    { grid-template-columns: 1fr; }
@@ -636,22 +638,51 @@
   .two-col.flip { grid-template-columns: 1fr; gap: 32px; }
   .two-col.flip > *:first-child { order: 1; }
   .two-col.flip > *:last-child  { order: 2; }
-  .problem-grid { grid-template-columns: 1fr; }
-  .hiw-grid     { grid-template-columns: 1fr; }
+  .problem-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .hiw-grid     { grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .research-strip { grid-template-columns: 1fr 1fr; }
   .integ-grid   { grid-template-columns: 1fr 1fr; }
   .cu-name      { min-width: 110px; }
   .score-name   { min-width: 110px; }
+  .sol-2col     { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
-  .hosp-hero  { padding: 48px 0 56px; }
-  .hero-h1    { font-size: 1.8rem; }
-  .oc-grid    { grid-template-columns: 1fr; }
-  .research-strip { grid-template-columns: 1fr; }
-  .integ-grid { grid-template-columns: 1fr; }
-  .hero-ctas  { flex-direction: column; }
-  .hero-ctas .btn { width: 100%; }
-  .roi-table  { font-size: 16px; }
+/* ── 768px: tablet portrait ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .hosp-hero    { padding: 56px 0 64px; }
+  .hero-h1      { font-size: clamp(1.8rem, 5.5vw, 2.6rem); }
+  .outcomes-card { padding: 20px; }
+  .oc-num       { font-size: 26px; }
+  .problem-grid { grid-template-columns: 1fr; gap: 14px; }
+  .hiw-grid     { grid-template-columns: 1fr; gap: 16px; }
+  .rs-num       { font-size: 28px; }
+  .roi-section  { padding: 56px 0; }
+  .roi-table    { font-size: 16px; }
   .roi-table thead th { font-size: 16px; }
+  .vis-body     { padding: 16px; }
+  .cu-name      { min-width: 90px; }
+  .score-name   { min-width: 90px; }
+}
+
+/* ── 640px: large phones ─────────────────────────────────────── */
+@media (max-width: 640px) {
+  .hero-ctas              { flex-direction: column; }
+  .hero-ctas .btn         { width: 100%; justify-content: center; }
+  .oc-grid                { grid-template-columns: 1fr; gap: 12px; }
+  .research-strip         { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .integ-grid             { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .seg-cards              { grid-template-columns: 1fr; }
+  .two-col                { gap: 24px; }
+}
+
+/* ── 400px: small phones ─────────────────────────────────────── */
+@media (max-width: 400px) {
+  .hosp-hero    { padding: 36px 0 48px; }
+  .hero-2col    { padding: 0 16px; gap: 24px; }
+  .research-strip { grid-template-columns: 1fr; }
+  .integ-grid   { grid-template-columns: 1fr; }
+  .cu-name      { min-width: 80px; }
+  .score-name   { min-width: 80px; }
+  .vis-body     { padding: 12px; }
+  .roi-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }

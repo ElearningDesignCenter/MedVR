@@ -1,12 +1,16 @@
 // app/why-train-with-vr-simulations/page.js
 import EditorialLayout from '@/components/editorial/EditorialLayout';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import '@/styles/pages/editorial.css';
 
-export const metadata = {
-  title: 'Best Virtual Reality Medical Simulation Training in 2026 | MedVR Education',
+export const metadata = pageMetadata({
+  title: 'Best Virtual Reality Medical Simulation Training in 2026',
   description:
     'Curious about Virtual Reality Medical simulation? There are different advantages related to VR simulation training including an immersive learning experience.',
-};
+  path: '/why-train-with-vr-simulations',
+  image: '/assets/medvr/uploads/2025-12-vr-imulation.webp',
+});
 
 const FOOTER_LINKS = [
   { label: 'VR Simulation', href: '/why-train-with-vr-simulations' },
@@ -16,10 +20,15 @@ const FOOTER_LINKS = [
 
 export default function WhyTrainWithVRPage() {
   return (
+    <>
+    <JsonLd data={breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Why Train with VR Simulations', path: '/why-train-with-vr-simulations' },
+    ])} />
     <EditorialLayout
       meta={{ h1: 'What Are Virtual Reality Medical Simulations?' }}
       hero={{
-        image: 'https://medvr.education/wp-content/uploads/2025/12/vr-imulation.png',
+        image: '/assets/medvr/uploads/2025-12-vr-imulation.webp',
         imageAlt: 'VR Medical Simulation',
         intro: [
           'Virtual Reality (VR) medical simulations are computer-generated, three-dimensional environments that replicate real-world clinical settings or model complex medical scenarios. Using VR headsets, learners are fully immersed in these digital environments where they can interact with patients, equipment, and their surroundings in real time.',
@@ -51,7 +60,7 @@ export default function WhyTrainWithVRPage() {
         },
         {
           h3: 'Key Benefits of VR Simulation Training',
-          image: 'https://medvr.education/wp-content/uploads/2025/12/undefined.png',
+          image: '/assets/medvr/uploads/2025-12-undefined.webp',
           imageAlt: 'Key Benefits of VR Simulation Training',
           intro: [
             'VR simulation training places learners in highly realistic clinical environments, where they can actively perform tasks individually or as part of a team. Key benefits include:',
@@ -68,7 +77,7 @@ export default function WhyTrainWithVRPage() {
         },
         {
           h3: 'How VR Simulation Training Transforms Medical Education',
-          image: 'https://medvr.education/wp-content/uploads/2025/12/undefined-1.png',
+          image: '/assets/medvr/uploads/2025-12-undefined-1.webp',
           imageAlt: 'How VR Simulation Training Transforms Medical Education',
           blocks: [
             { h4: 'Global Accessibility:', paragraphs: ['VR enables learners to participate in training from anywhere in the world. Multiple participants can join the same virtual scenario remotely, supporting team-based and interprofessional education.'] },
@@ -86,7 +95,7 @@ export default function WhyTrainWithVRPage() {
         },
         {
           h3: 'Applications of VR Simulation Training',
-          image: 'https://medvr.education/wp-content/uploads/2025/12/Picture4.png',
+          image: '/assets/medvr/uploads/2025-12-Picture4.webp',
           imageAlt: 'Applications of VR Simulation Training',
           intro: ['VR Simulation Training is versatile and enhances learning across multiple healthcare areas:'],
           bullets: [
@@ -115,5 +124,6 @@ export default function WhyTrainWithVRPage() {
       ]}
       footerLinks={FOOTER_LINKS}
     />
+    </>
   );
 }

@@ -1169,91 +1169,131 @@
 
 
 /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+
+/* ── 1024px: tablet landscape ────────────────────────────────── */
 @media (max-width: 1024px) {
+  /* hero */
   .hero-2col {
     grid-template-columns: 1fr;
     gap: 36px;
   }
+  .hero-ctas .btn { width: auto; }
 
-  .seg-cards {
-    grid-template-columns: 1fr;
-  }
+  /* solutions */
+  .seg-cards { grid-template-columns: 1fr; }
+  .sol-2col  { grid-template-columns: 1fr; }
 
+  /* feature two-col */
   .two-col,
-  .two-col.flip {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
+  .two-col.flip { grid-template-columns: 1fr; gap: 32px; }
+  .two-col.flip > *:first-child { order: 1; }
+  .two-col.flip > *:last-child  { order: 2; }
 
-  .two-col.flip>*:first-child {
-    order: 1;
-  }
+  /* problem strip */
+  .problem-grid { grid-template-columns: repeat(2, 1fr); }
 
-  .two-col.flip>*:last-child {
-    order: 2;
-  }
+  /* how it works */
+  .hiw-grid { grid-template-columns: repeat(2, 1fr); }
 
-  .problem-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  /* evidence + integrations */
+  .research-strip { grid-template-columns: 1fr 1fr; }
+  .integ-grid     { grid-template-columns: 1fr 1fr; }
 
-  .hiw-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .research-strip {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .integ-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .testi-grid {
-    grid-template-columns: 1fr;
-  }
+  /* testimonials */
+  .testi-grid { grid-template-columns: 1fr; }
 }
 
+/* ── 768px: tablet portrait ──────────────────────────────────── */
+@media (max-width: 768px) {
+  /* hero */
+  .uni-hero { padding: 56px 0 64px; }
+  .hero-h1  { font-size: clamp(1.8rem, 5.5vw, 2.6rem); }
+  .hero-desc { font-size: 16px; }
+  .hero-ctas { gap: 10px; }
+
+  /* outcomes card */
+  .outcomes-card { padding: 20px; }
+  .oc-num { font-size: 26px; }
+
+  /* problem strip */
+  .problem-grid { gap: 16px; }
+  .problem-card { padding: 22px 18px; }
+
+  /* how it works */
+  .hiw-grid { grid-template-columns: 1fr; gap: 16px; }
+  .hiw-step { padding: 24px 20px; }
+
+  /* evidence strip */
+  .research-strip { gap: 14px; }
+  .rs-item { padding: 18px; }
+  .rs-num  { font-size: 28px; }
+
+  /* integrations */
+  .integ-grid { gap: 14px; }
+  .integ-item { padding: 20px 14px; }
+
+  /* testimonials */
+  .testi-card { padding: 24px 20px; }
+
+  /* FAQ */
+  .faq-q { padding: 16px 18px; }
+  .faq-a { padding: 0 18px; }
+  .faq-item.open .faq-a { padding: 0 18px 16px; }
+}
+
+/* ── 640px: large phones ─────────────────────────────────────── */
 @media (max-width: 640px) {
-  .uni-hero {
-    padding: 48px 0 56px;
-  }
+  /* hero */
+  .uni-hero { padding: 44px 0 52px; }
+  .hero-2col { padding: 0 20px; }
+  .hero-ctas { flex-direction: column; }
+  .hero-ctas .btn { width: 100%; justify-content: center; }
 
-  .hero-h1 {
-    font-size: 1.8rem;
-  }
+  /* outcomes card */
+  .oc-grid { grid-template-columns: 1fr; gap: 12px; }
 
-  .aud-inner {
-    padding: 6px 16px;
-  }
+  /* problem strip */
+  .problem-grid { grid-template-columns: 1fr; gap: 14px; }
 
-  .aud-tab {
-    font-size: 16px;
-    padding: 6px 12px;
-  }
+  /* evidence + integrations */
+  .research-strip { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .integ-grid     { grid-template-columns: 1fr 1fr; gap: 12px; }
 
-  .oc-grid {
-    grid-template-columns: 1fr;
-  }
+  /* CTA band */
+  .cta-btns { flex-direction: column; align-items: center; }
+  .cta-btns .btn { width: 100%; justify-content: center; }
 
-  .research-strip {
-    grid-template-columns: 1fr;
-  }
+  /* audience switcher */
+  .aud-inner { padding: 6px 16px; }
+  .aud-tab   { font-size: 16px; padding: 6px 12px; }
+}
 
-  .integ-grid {
-    grid-template-columns: 1fr;
-  }
+/* ── 400px: small phones ─────────────────────────────────────── */
+@media (max-width: 400px) {
+  .uni-hero { padding: 36px 0 44px; }
+  .hero-2col { padding: 0 16px; gap: 24px; }
+  .hero-h1 { font-size: 1.75rem; }
 
-  .problem-grid {
-    grid-template-columns: 1fr;
-  }
+  /* outcomes: single col */
+  .oc-grid { grid-template-columns: 1fr; }
 
-  .hero-ctas {
-    flex-direction: column;
-  }
+  /* research + integrations: single col */
+  .research-strip { grid-template-columns: 1fr; }
+  .integ-grid     { grid-template-columns: 1fr; }
 
-  .cta-btns {
-    flex-direction: column;
-    align-items: center;
-  }
+  /* hiw */
+  .hiw-step { padding: 20px 16px; }
+
+  /* seg cards body */
+  .seg-body { padding: 18px 18px 20px; }
+  .seg-head { padding: 20px 18px 16px; }
+
+  /* FAQ */
+  .faq-q { padding: 14px 16px; }
+  .faq-a { padding: 0 16px; }
+  .faq-item.open .faq-a { padding: 0 16px 14px; }
+
+  /* vis panel */
+  .vis-body { padding: 14px; }
+  .score-name { min-width: 100px; font-size: 16px; }
 }

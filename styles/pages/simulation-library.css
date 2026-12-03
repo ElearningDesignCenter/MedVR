@@ -7,11 +7,7 @@
 /* ─── HERO ───────────────────────────────────────────────────── */
 .simlibrary-hero {
   background:
-    linear-gradient(135deg,
-      rgba(10, 29, 61, 0.9) 0%,
-      rgba(15, 45, 82, 0.9) 50%,
-      rgba(22, 58, 102, 0.9) 100%),
-    url('/marketplace-BG.jpg');
+    linear-gradient(135deg, #0a1d3dcc 0%, #0f2d52d6 50%, #163a66b3 100%), url(/marketplace-BG.jpg);
 
   background-size: cover;
   background-position: center;
@@ -153,6 +149,7 @@
   padding: 10px 12px;
   background: none;
   border: none;
+  text-decoration: none;
   border-radius: 10px;
   cursor: pointer;
   text-align: left;
@@ -202,6 +199,11 @@
 
 /* ─── MAIN CONTENT AREA ──────────────────────────────────────── */
 .lib-main {}
+
+/* Mobile-only combined filter bar — hidden on desktop */
+.lib-mobile-bar {
+  display: none;
+}
 
 /* Search + filter bar */
 .lib-toolbar {
@@ -467,6 +469,8 @@
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
+color: inherit;
   transition:
     background 0.18s,
     color 0.18s,
@@ -509,12 +513,15 @@
 
 
 /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+
+/* ── 1100px: 3-col grid → 2-col ─────────────────────────────── */
 @media (max-width: 1100px) {
   .scenario-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* ── 860px: sidebar stacks above content ─────────────────────── */
 @media (max-width: 860px) {
   .lib-layout {
     grid-template-columns: 1fr;
@@ -531,13 +538,22 @@
   }
 }
 
-@media (max-width: 600px) {
+/* ── 768px: tablet portrait ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .simlibrary-hero {
+    padding: 48px 0 56px;
+  }
+
   .simlibrary-hero h1 {
-    font-size: 2rem;
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+
+  .lib-layout {
+    padding: 28px 24px 48px;
   }
 
   .lib-stats-inner {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .lib-stat {
@@ -545,30 +561,179 @@
     border-bottom: 1px solid var(--gray-200);
   }
 
-  .scenario-grid {
-    grid-template-columns: 1fr;
+  .lib-stat:nth-child(odd) {
+    border-right: 1px solid var(--gray-200);
   }
 
-  .lib-cat-list {
-    grid-template-columns: 1fr;
+  .lib-stat:nth-child(3),
+  .lib-stat:nth-child(4) {
+    border-bottom: none;
+  }
+}
+
+/* ── 640px: large phones — combined mobile filter bar ────────── */
+@media (max-width: 640px) {
+
+  /* Normalize all section gutters to 16px so hero / stats / cards
+     all share the same horizontal indent — previously each section
+     used a different value (20px / 24px / 12px) which made the page
+     look offset left vs right on small phones. */
+  .simlibrary-hero .inner {
+    padding: 0 16px;
   }
 
+  .lib-stats-inner {
+    padding: 0 16px;
+  }
+
+  .lib-layout {
+    padding: 28px 16px 48px;
+  }
+
+  /* Hide desktop sidebar entirely */
+  .lib-sidebar {
+    display: none;
+  }
+
+  /* Hide toolbar search (moves into mobile bar) */
+  .lib-search-wrap {
+    display: none;
+  }
+
+  /* Sort select goes full-width */
+  .lib-filter-select {
+    width: 100%;
+  }
+
+  .lib-toolbar {
+    gap: 8px;
+  }
+
+  /* Hero CTA stacks */
   .simlibrary-hero .hero-ctas {
     flex-direction: column;
     align-items: center;
   }
 
+  .simlibrary-hero .hero-ctas .btn {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+
+  /* Cards go single-column */
+  .scenario-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ── Mobile combined filter card ─────────────────────────── */
+  .lib-mobile-bar {
+    display: flex;
+    flex-direction: column;
+    background: var(--white, #fff);
+    border: 1.5px solid var(--gray-200, #e8e8ec);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .lib-mobile-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .lib-mobile-search-icon {
+    position: absolute;
+    left: 14px;
+    width: 16px;
+    height: 16px;
+    color: var(--gray-500);
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+
+  .lib-mobile-search-input {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--gray-700);
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 13px 14px 13px 40px;
+  }
+
+  .lib-mobile-search-input::placeholder {
+    color: var(--gray-400);
+  }
+
+  .lib-mobile-divider {
+    height: 1px;
+    background: var(--gray-200);
+  }
+
+  .lib-mobile-select-wrap {
+    position: relative;
+  }
+
+  .lib-mobile-select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-500);
+    font-size: 16px;
+    pointer-events: none;
+  }
+
+  .lib-mobile-select {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--gray-700);
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 13px 40px 13px 14px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+}
+
+/* ── 400px: small phones ─────────────────────────────────────── */
+@media (max-width: 400px) {
+  .simlibrary-hero {
+    padding: 36px 0 44px;
+  }
+
+  .lib-layout {
+    padding: 20px 16px 40px;
+  }
+
+  /* Keep 2×2 stats grid — single-col looks broken on phones */
+  .lib-stats-inner {
+    padding: 0 16px;
+  }
+
+  /* keep consistent with 640px block */
+  .lib-stat {
+    padding: 18px 12px;
+  }
+
   .lib-pagination {
-    gap: 5px;
+    gap: 4px;
   }
 
   .lib-page-btn {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
   }
 
   .lib-page-ellipsis {
-    width: 22px;
-    height: 38px;
+    width: 20px;
+    height: 36px;
   }
 }

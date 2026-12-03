@@ -222,7 +222,7 @@
 }
 
 .sd2-body {
-  font-size: clamp(15px, 1.05vw, 20px);
+  font-size: clamp(16px, 1.05vw, 20px);
   line-height: 1.8;
   color: var(--sd-text);
   margin-bottom: clamp(12px, 1vw, 20px);
@@ -488,41 +488,102 @@
 .sd2-btn-ghost:hover { border-color: var(--sd-navy); }
 
 /* RESPONSIVE */
+
+/* ── 1024px: multi-col → single column ──────────────────────── */
 @media (max-width: 1024px) {
-  .sd2-about-grid { grid-template-columns: 1fr; min-height: unset; }
-  .sd2-about-text { padding: var(--sd-section-pad) var(--sd-gutter); }
+  .sd2-about-grid       { grid-template-columns: 1fr; min-height: unset; }
+  .sd2-about-text       { padding: var(--sd-section-pad) var(--sd-gutter); }
   .sd2-about-text-inner { max-width: 100%; margin-left: 0; }
-  .sd2-about-right { padding: 48px var(--sd-gutter); }
-  .sd2-customize-grid { grid-template-columns: 1fr; }
-  .sd2-customize-img { order: -1; }
-  .sd2-skills-layout { grid-template-columns: 1fr; }
-  .sd2-skills-nav { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .sd2-about-right      { padding: 48px var(--sd-gutter); position: static; } /* un-sticky when stacked */
+  .sd2-customize-grid   { grid-template-columns: 1fr; }
+  .sd2-customize-img    { order: -1; }
+  .sd2-skills-layout    { grid-template-columns: 1fr; }
+  .sd2-skills-nav       { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
   .sd2-skills-nav::-webkit-scrollbar { display: none; }
-  .sd2-skills-tab { flex-shrink: 0; border-bottom: none; border-right: 1px solid rgba(255,255,255,0.07); white-space: nowrap; }
+  .sd2-skills-tab       { flex-shrink: 0; border-bottom: none; border-right: 1px solid rgba(255,255,255,0.07); white-space: nowrap; }
   .sd2-skills-tab.active { border-left: none; border-bottom: 3px solid var(--sd-green); color: var(--sd-green); background: rgba(0,194,168,0.12); }
-  .sd2-skill-panel { grid-template-columns: 1fr; }
+  .sd2-skill-panel      { grid-template-columns: 1fr; }
   .sd2-skill-panel-img img { max-height: 300px; width: 100%; object-fit: cover; }
-  .sd2-training-grid, .sd2-assessment-grid { grid-template-columns: 1fr; }
-  .sd2-assessment-img { order: -1; }
-  .sd2-training-copy::before, .sd2-assessment-copy::before { display: none; }
+  .sd2-training-grid,
+  .sd2-assessment-grid  { grid-template-columns: 1fr; }
+  .sd2-assessment-img   { order: -1; }
+  .sd2-training-copy::before,
+  .sd2-assessment-copy::before { display: none; }
 }
 
+/* ── 768px: tablet portrait ──────────────────────────────────── */
 @media (max-width: 768px) {
-  .sd2-hero { max-height: 480px; }
-  .sd2-meta { margin-top: -24px; padding: 0 16px; }
-  .sd2-amenities-row { grid-template-columns: repeat(2, 1fr); }
+  .sd2-hero             { max-height: 480px; }
+  .sd2-hero-scroll      { display: none; } /* no room on tablet */
+  .sd2-meta             { margin-top: -24px; padding: 0 16px; }
+  .sd2-amenities-row    { grid-template-columns: repeat(2, 1fr); }
   .sd2-amenity:nth-child(even) { border-right: none; }
+  .sd2-skill-panel-img img  { max-height: 240px; }
+  .sd2-training-copy,
+  .sd2-assessment-copy  { padding: clamp(32px, 4vw, 56px) clamp(20px, 4%, 40px); }
 }
 
+/* ── 640px: large phones (NEW) ───────────────────────────────── */
+@media (max-width: 640px) {
+  .sd2-hero             { max-height: 420px; }
+  .sd2-hero-title       { font-size: clamp(26px, 7vw, 36px); }
+  .sd2-meta-card        { border-radius: 10px; }
+  .sd2-amenity          { padding: 14px 16px; }
+  .sd2-amenity-label    { letter-spacing: 0.06em; } /* ease tight tracking on small cols */
+  /* 2×2 grid so pillar rows are symmetric and borders line up cleanly */
+  .sd2-pillars-row      { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .sd2-pillar           { justify-content: center; padding: 12px 10px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .sd2-pillar:nth-child(odd)  { border-right: 1px solid rgba(255,255,255,0.08); }
+  .sd2-pillar:nth-last-child(-n+2) { border-bottom: none; }
+  .sd2-skill-panel-img img  { max-height: 200px; }
+  /* cap full-bleed images so they don't tower on stacked mobile layout */
+  .sd2-training-img img,
+  .sd2-assessment-img img   { aspect-ratio: 16/9; max-height: 280px; }
+  .sd2-cta-btns         { flex-direction: column; align-items: center; }
+  .sd2-btn-primary,
+  .sd2-btn-ghost        { width: 100%; max-width: 320px; justify-content: center; }
+}
+
+/* ── 480px: small phones ─────────────────────────────────────── */
 @media (max-width: 480px) {
-  .sd2-hero { max-height: 380px; }
-  .sd2-meta { margin-top: -16px; padding: 0 12px; }
-  .sd2-amenities-row { grid-template-columns: 1fr 1fr; }
-  .sd2-amenity { border-right: none; border-bottom: 1px solid var(--sd-border); }
+  .sd2-hero             { max-height: 380px; }
+  .sd2-meta             { margin-top: -16px; padding: 0 12px; }
+  .sd2-amenity          { border-right: none; border-bottom: 1px solid var(--sd-border); }
   .sd2-amenity:nth-child(odd) { border-right: 1px solid var(--sd-border); }
-  .sd2-pillar { padding: 10px 14px; }
-  .sd2-cta-btns { flex-direction: column; align-items: center; }
-  .sd2-btn-primary, .sd2-btn-ghost { width: 100%; justify-content: center; }
+  /* hero title wider than viewport on small screens — clamp it */
+  .sd2-hero-title        { max-width: 100%; }
+  /* long uppercase labels (e.g. "Patient Age Group") overflow when nowrap + 2-col */
+  .sd2-amenity-label     { white-space: normal; letter-spacing: 0.05em; }
+  /* right-col image: cap height so it doesn't dominate the stacked layout */
+  .sd2-about-img img     { max-height: 260px; }
+  .sd2-training-img img,
+  .sd2-assessment-img img { max-height: 240px; }
+  .sd2-pillar            { padding: 10px 14px; }
+  .sd2-btn-primary,
+  .sd2-btn-ghost         { max-width: 100%; }
+}
+
+/* ── 400px: small phones ─────────────────────────────────────── */
+@media (max-width: 400px) {
+  :root {
+    --sd-section-pad: 44px;
+    --sd-gutter: 16px;
+  }
+  .sd2-hero                 { max-height: 320px; }
+  /* tighten line-height for narrow viewport title */
+  .sd2-hero-title           { line-height: 1.18; }
+  .sd2-meta                 { padding: 0 10px; margin-top: -12px; }
+  .sd2-amenity              { padding: 10px 12px; gap: 8px; }
+  .sd2-amenity-icon         { width: 26px; height: 26px; }
+  /* pillar labels: scale down to 16px min to keep them from wrapping */
+  .sd2-pillar               { padding: 8px 12px; }
+  .sd2-pillar span          { font-size: 16px; }
+  .sd2-skill-panel-img img  { max-height: 180px; }
+  /* tighter copy padding inside training/assessment blocks */
+  .sd2-training-copy,
+  .sd2-assessment-copy      { padding: 32px 18px; }
+  .sd2-training-img img,
+  .sd2-assessment-img img   { max-height: 200px; }
 }
 
 @media (min-width: 2560px) {
