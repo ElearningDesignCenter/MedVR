@@ -3,11 +3,70 @@
  * app/admin/simulation-library/page.js
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 
 const CATEGORIES = ['all','emergency','critical-care','airway','perinatal','patient-assessment','medication','mental-health','surgical','pediatric','essentials','ems','air-paramedic','oncology','regional-anesthesia','allied-health','tactical', 'environmental'];
 const DIFFICULTIES = ['all', 'Beginner', 'Intermediate', 'Advanced'];
+
+/** Click the number to edit it. Enter / click away saves, Esc cancels. */
+function PositionCell({ scenario, onSave }) {
+  const [editing, setEditing] = useState(false);
+  const [value,   setValue]   = useState('');
+  const [saving,  setSaving]  = useState(false);
+  const cancelled = useRef(false);
+
+  function start() {
+    cancelled.current = false;
+    setValue(String(scenario.position ?? ''));
+    setEditing(true);
+  }
+
+  async function commit() {
+    setEditing(false);
+    if (cancelled.current) return;
+    const n = parseInt(value, 10);
+    if (!Number.isInteger(n) || n < 1 || n === scenario.position) return;
+    setSaving(true);
+    await onSave(scenario._id, n);
+    setSaving(false);
+  }
+
+  if (editing) {
+    return (
+      <input
+        type="number"
+        min={1}
+        autoFocus
+        className="admin-input"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        onFocus={(e) => e.target.select()}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter')  e.currentTarget.blur();
+          if (e.key === 'Escape') { cancelled.current = true; e.currentTarget.blur(); }
+        }}
+        style={{ width: '72px', padding: '4px 8px', fontSize: '13px' }}
+      />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={start}
+      disabled={saving}
+      title="Click to change position"
+      style={{
+        minWidth: '44px', padding: '4px 8px', border: '1px dashed #d1d5db', borderRadius: '6px',
+        background: '#fff', color: '#374151', fontSize: '13px', fontWeight: 600, cursor: 'pointer',
+      }}
+    >
+      {saving ? <i className="fa-solid fa-spinner fa-spin" /> : scenario.position ?? '–'}
+    </button>
+  );
+}
 
 export default function SimulationLibraryAdminPage() {
   const [scenarios,   setScenarios]   = useState([]);
@@ -20,6 +79,7 @@ export default function SimulationLibraryAdminPage() {
   const [difficulty,  setDifficulty]  = useState('all');
   const [deleting,    setDeleting]    = useState(null);
   const [toggling,    setToggling]    = useState(null);
+  const [notice,      setNotice]      = useState('');
 
   const fetch_ = useCallback(async () => {
     setLoading(true);
@@ -36,6 +96,18 @@ export default function SimulationLibraryAdminPage() {
 
   useEffect(() => { fetch_(); }, [fetch_]);
   useEffect(() => { setPage(1); }, [search, category, difficulty]);
+
+  async function moveScenario(_id, position) {
+    setNotice('');
+    const res  = await fetch('/api/admin/scenarios/reorder', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _id, position }),
+    });
+    const data = await res.json();
+    if (!data.success) setNotice(data.error || 'Could not change position.');
+    await fetch_(); // every row in between has shifted, so reload the page
+  }
 
   async function toggleActive(_id, current) {
     setToggling(_id);
@@ -56,9 +128,8 @@ export default function SimulationLibraryAdminPage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ _id }),
     });
-    setScenarios((prev) => prev.filter((s) => s._id !== _id));
-    setTotal((t) => t - 1);
     setDeleting(null);
+    await fetch_(); // positions after the deleted row move up one
   }
 
   return (
@@ -66,7 +137,7 @@ export default function SimulationLibraryAdminPage() {
       <div className="admin-page-header">
         <div>
           <h1 className="admin-page-title">Simulation Library</h1>
-          <p className="admin-page-sub">{total} scenarios in MongoDB</p>
+          <p className="admin-page-sub">{total} scenarios in MongoDB · click a number to change its position</p>
         </div>
         <Link href="/admin/simulation-library/new" className="admin-btn admin-btn--primary">
           <i className="fa-solid fa-plus" /> Add Scenario
@@ -84,9 +155,15 @@ export default function SimulationLibraryAdminPage() {
         </button>
       </div>
 
+      {notice && (
+        <div style={{background:'#fef2f2',border:'1px solid #fca5a5',borderRadius:'8px',padding:'10px 14px',color:'#b91c1c',fontSize:'13px',marginBottom:'16px'}}>
+          <i className="fa-solid fa-circle-exclamation" style={{marginRight:'8px'}} />{notice}
+        </div>
+      )}
+
       <div className="admin-card">
         <div className="admin-table-wrap">
-          {loading ? (
+          {loading && scenarios.length === 0 ? (
             <div style={{ padding: '48px', textAlign: 'center', color: '#6b7280' }}>
               <i className="fa-solid fa-spinner fa-spin" style={{ fontSize: '24px', display: 'block', marginBottom: '8px' }} />
               Loading scenarios…
@@ -98,7 +175,7 @@ export default function SimulationLibraryAdminPage() {
               <p>Try adjusting your filters or add a new scenario.</p>
             </div>
           ) : (
-            <table className="admin-table">
+            <table className="admin-table" style={{ opacity: loading ? 0.6 : 1 }}>
               <thead>
                 <tr>
                   <th>#</th>
@@ -114,10 +191,10 @@ export default function SimulationLibraryAdminPage() {
               <tbody>
                 {scenarios.map((s) => (
                   <tr key={s._id}>
-                    <td style={{ color: '#6b7280', fontSize: '12px' }}>{s.id}</td>
+                    <td><PositionCell scenario={s} onSave={moveScenario} /></td>
                     <td>
                       <div style={{ fontWeight: 600, fontSize: '13.5px' }}>{s.title}</div>
-                      <div style={{ fontSize: '12px', color: '#6b7280' }}>{s.patient}</div>
+                      <div style={{ fontSize: '12px', color: '#6b7280' }}>{s.slug}</div>
                     </td>
                     <td><span className="admin-badge admin-badge--new">{s.category}</span></td>
                     <td>

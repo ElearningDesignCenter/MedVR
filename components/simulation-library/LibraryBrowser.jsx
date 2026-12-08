@@ -1,139 +1,122 @@
 'use client';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useState, useEffect, useCallback, useRef } from 'react';
+/**
+ * components/simulation-library/LibraryBrowser.jsx
+ *
+ * The URL is the single source of truth. The server page reads the filters from
+ * the URL and passes the matching (cached) results in as props. This component
+ * only changes the URL — it never fetches from the database itself.
+ *
+ *   - category / pagination: one navigation per click
+ *   - search: one navigation 400 ms after the user stops typing
+ *   - no link prefetching (each prefetch would be another server render)
+ */
+
+import { useRouter } from 'next/navigation';
+import { useState, useEffect, useRef, useTransition, useCallback } from 'react';
 import Link from 'next/link';
 import { categories, categoryToneMap } from '@/data/simulation-library';
 
 const ITEMS_PER_PAGE = 9;
+const SEARCH_DEBOUNCE_MS = 400;
 
-export default function LibraryBrowser({ categoriesWithCounts, total: initialTotal, initialScenarios, initialPage, initialTotalPages }) {
+function buildHref({ category, difficulty, search, page }) {
+  const params = new URLSearchParams();
+  if (page > 1) params.set('page', String(page));
+  if (category && category !== 'all') params.set('category', category);
+  if (difficulty && difficulty !== 'all') params.set('difficulty', difficulty);
+  if (search) params.set('search', search);
+  const qs = params.toString();
+  return qs ? `/simulation-library?${qs}` : '/simulation-library';
+}
 
+/** Let ctrl/cmd/shift/middle-click open a new tab as normal. */
+const isPlainClick = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+
+export default function LibraryBrowser({
+  categoriesWithCounts,
+  scenarios = [],
+  total = 0,
+  totalPages = 1,
+  category = 'all',
+  difficulty = 'all',
+  search = '',
+  page = 1,
+  failed = false,
+}) {
   const router = useRouter();
-const searchParams = useSearchParams();
+  const [isPending, startTransition] = useTransition();
 
-const [activeCategory, setActiveCategory] = useState(() => searchParams.get('category') || 'all');
-const [search, setSearch] = useState(() => searchParams.get('search') || '');
-const [difficulty, setDifficulty] = useState(() => searchParams.get('difficulty') || 'all');
-const [currentPage, setCurrentPage] = useState(() => {
-  const p = parseInt(searchParams.get('page') || '1', 10);
-  return isNaN(p) || p < 1 ? 1 : p;
-});
-
-  const [total, setTotal] = useState(initialTotal || 0);
- const [scenarios, setScenarios] = useState(initialScenarios || []);
-  const [totalPages, setTotalPages] = useState(initialTotalPages || 1);
-  const [loading, setLoading] = useState(!initialScenarios);
-  const [error, setError] = useState(null);
-
-  // Skip the first fetchScenarios call when SSR data is already present
-  const isFirstRender = useRef(true);
-
-  // Use real counts if passed, otherwise fall back to static
+  const current = { category, difficulty, search, page };
   const sidebarCategories = categoriesWithCounts || categories;
 
-  // Helper: get display label for a category id
+  const navigate = useCallback((changes, { replace = false, scrollToResults = false } = {}) => {
+    const href = buildHref({ ...current, ...changes });
+    startTransition(() => {
+      if (replace) router.replace(href, { scroll: false });
+      else router.push(href, { scroll: false });
+    });
+    if (scrollToResults) {
+      requestAnimationFrame(() => {
+        document.querySelector('.lib-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [category, difficulty, search, page, router]);
+
+  // ── Search: local input, debounced into the URL ──────────────────────
+  const [searchInput, setSearchInput] = useState(search);
+  const lastSentSearch = useRef(search);
+
+  // URL changed from outside (back/forward, category link): sync the box,
+  // but never overwrite what the user is still typing.
+  useEffect(() => {
+    if (search !== lastSentSearch.current) {
+      lastSentSearch.current = search;
+      setSearchInput(search);
+    }
+  }, [search]);
+
+  useEffect(() => {
+    const q = searchInput.trim();
+    if (q === lastSentSearch.current) return;
+    const t = setTimeout(() => {
+      lastSentSearch.current = q;
+      navigate({ search: q, page: 1 }, { replace: true });
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(t);
+  }, [searchInput, navigate]);
+
+  // ── Helpers ──────────────────────────────────────────────────────────
   const getCategoryLabel = (categoryId) => {
     if (!categoryId) return '';
     const found = sidebarCategories.find((c) => c.id === categoryId);
     if (found) return found.label;
-    // Fallback: capitalise each word of the id
     return categoryId.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   };
 
-  const fetchScenarios = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const params = new URLSearchParams({
-        category: activeCategory,
-        difficulty,
-        search,
-        page: currentPage,
-        limit: ITEMS_PER_PAGE,
-      });
-      const res = await fetch(`/api/scenarios?${params}`);
-      const data = await res.json();
-      if (!data.success) throw new Error(data.error);
-      setScenarios(data.scenarios);
-      setTotal(data.total);
-      setTotalPages(data.totalPages);
-    } catch (err) {
-      setError('Failed to load scenarios. Please try again.');
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  }, [activeCategory, difficulty, search, currentPage]);
+  const goToPage = (p) => (e) => {
+    if (!isPlainClick(e)) return;
+    e.preventDefault();
+    if (p < 1 || p > totalPages || p === page) return;
+    navigate({ page: p }, { scrollToResults: true });
+  };
 
-  useEffect(() => {
-    if (isFirstRender.current && initialScenarios?.length) {
-      isFirstRender.current = false;
-      return;
-    }
-    isFirstRender.current = false;
-    fetchScenarios();
-  }, [fetchScenarios]);
-
- const buildQueryString = useCallback((cat, diff, q, page) => {
-  const params = new URLSearchParams();
-  if (page > 1) params.set('page', String(page));
-  if (cat !== 'all') params.set('category', cat);
-  if (diff !== 'all') params.set('difficulty', diff);
-  if (q) params.set('search', q);
-  return params.toString();
-}, []);
-
-const prevFilters = useRef({ activeCategory, difficulty, search });
-
-useEffect(() => {
-  const qs = buildQueryString(activeCategory, difficulty, search, currentPage);
-  const url = qs ? `/simulation-library?${qs}` : '/simulation-library';
-
-  const prev = prevFilters.current;
-  const categoryChanged = prev.activeCategory !== activeCategory;
-
-  if (categoryChanged) {
-    router.push(url, { scroll: false });
-  } else {
-    router.replace(url, { scroll: false });
-  }
-}, [activeCategory, difficulty, search, currentPage, buildQueryString, router]);
-
-useEffect(() => {
-  const cat = searchParams.get('category') || 'all';
-  const diff = searchParams.get('difficulty') || 'all';
-  const q = searchParams.get('search') || '';
-  const p = parseInt(searchParams.get('page') || '1', 10);
-  const page = isNaN(p) || p < 1 ? 1 : p;
-
-  setActiveCategory(cat);
-  setDifficulty(diff);
-  setSearch(q);
-  setCurrentPage(page);
-}, [searchParams]);
-
-  const changePage = (page) => {
-    if (page < 1 || page > totalPages || page === currentPage) return;
-    setCurrentPage(page);
-    requestAnimationFrame(() => {
-      document.querySelector('.lib-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+  const selectCategory = (id) => (e) => {
+    if (e && !isPlainClick(e)) return;
+    e?.preventDefault();
+    if (id === category) return;
+    navigate({ category: id, page: 1 });
   };
 
   const getPageNumbers = () => {
     if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
-    if (currentPage <= 4) return [1, 2, 3, 4, 5, 'ellipsis-right', totalPages];
-    if (currentPage >= totalPages - 3) return [1, 'ellipsis-left', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
-    return [1, 'ellipsis-left', currentPage - 1, currentPage, currentPage + 1, 'ellipsis-right', totalPages];
+    if (page <= 4) return [1, 2, 3, 4, 5, 'ellipsis-right', totalPages];
+    if (page >= totalPages - 3) return [1, 'ellipsis-left', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+    return [1, 'ellipsis-left', page - 1, page, page + 1, 'ellipsis-right', totalPages];
   };
 
-const getPageHref = (page) => {
-  const qs = buildQueryString(activeCategory, difficulty, search, page);
-  return qs ? `/simulation-library?${qs}` : '/simulation-library';
-};
-
-  const start = (currentPage - 1) * ITEMS_PER_PAGE + 1;
-  const end = Math.min(currentPage * ITEMS_PER_PAGE, total);
+  const start = (page - 1) * ITEMS_PER_PAGE + 1;
+  const end = Math.min(page * ITEMS_PER_PAGE, total);
 
   return (
     <div className="lib-layout">
@@ -147,13 +130,11 @@ const getPageHref = (page) => {
             return (
               <Link
                 key={cat.id}
-                href={
-                  cat.id === 'all'
-                    ? '/simulation-library'
-                    : `/simulation-library?category=${encodeURIComponent(cat.id)}`
-                }
-                className={`lib-cat-btn${activeCategory === cat.id ? ' active' : ''}`}
-                onClick={() => setActiveCategory(cat.id)}
+                href={buildHref({ category: cat.id, page: 1 })}
+                prefetch={false}
+                className={`lib-cat-btn${category === cat.id ? ' active' : ''}`}
+                onClick={selectCategory(cat.id)}
+                aria-current={category === cat.id ? 'page' : undefined}
               >
                 <span className="lib-cat-icon" style={{ background: tone.bg, color: tone.color }}>
                   <i className={`fa-solid ${cat.icon}`} />
@@ -179,8 +160,8 @@ const getPageHref = (page) => {
               type="search"
               className="lib-mobile-search-input"
               placeholder="Search scenarios, skills, or conditions…"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
               aria-label="Search scenarios"
             />
           </div>
@@ -188,13 +169,13 @@ const getPageHref = (page) => {
           <div className="lib-mobile-select-wrap">
             <select
               className="lib-mobile-select"
-              value={activeCategory}
-              onChange={(e) => setActiveCategory(e.target.value)}
+              value={category}
+              onChange={(e) => navigate({ category: e.target.value, page: 1 })}
               aria-label="Filter by category"
             >
               {sidebarCategories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
-                  {cat.label} ({cat.count})
+                  {cat.label} ({cat.count ?? 0})
                 </option>
               ))}
             </select>
@@ -209,133 +190,123 @@ const getPageHref = (page) => {
               className="lib-search"
               type="search"
               placeholder="Search scenarios, skills, or conditions…"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
               aria-label="Search scenarios"
             />
           </div>
         </div>
 
-        {!loading && !error && (
-          <p className="lib-results-count">
-            Showing <strong>{total === 0 ? 0 : start}–{end}</strong> of <strong>{total}</strong> scenarios
-            {activeCategory !== 'all' && (
-              <> in <strong>{sidebarCategories.find((c) => c.id === activeCategory)?.label}</strong></>
-            )}
-          </p>
-        )}
-
-        {loading && (
-          <div className="lib-loading">
-            <i className="fa-solid fa-spinner fa-spin" />
-            <span>Loading scenarios…</span>
-          </div>
-        )}
-
-        {error && !loading && (
+        {failed ? (
           <div className="lib-error">
             <i className="fa-solid fa-circle-exclamation" />
-            <p>{error}</p>
-            <button className="btn btn-blue" onClick={fetchScenarios}>Try Again</button>
+            <p>Failed to load scenarios. Please try again.</p>
+            <button className="btn btn-blue" onClick={() => startTransition(() => router.refresh())}>
+              {isPending ? 'Retrying…' : 'Try Again'}
+            </button>
           </div>
-        )}
+        ) : (
+          <>
+            <p className="lib-results-count">
+              {isPending && <i className="fa-solid fa-spinner fa-spin" style={{ marginRight: '8px' }} />}
+              Showing <strong>{total === 0 ? 0 : start}–{end}</strong> of <strong>{total}</strong> scenarios
+              {category !== 'all' && (
+                <> in <strong>{getCategoryLabel(category)}</strong></>
+              )}
+            </p>
 
-        {!loading && !error && (
-          <div className="scenario-grid">
-            {scenarios.length === 0 ? (
-              <div className="lib-empty">
-                <i className="fa-solid fa-magnifying-glass" />
-                <h3>No scenarios found</h3>
-                <p>Try a different search term or select a different category.</p>
-              </div>
-            ) : (
-              scenarios.map((s) => (
-                <article className="scenario-card" key={s.id}>
-                  <div className="sc-img-box">
-                    {s.image ? (
-                      <img src={s.image} alt={s.title} />
-                    ) : (
-                      <i className="fa-solid fa-vr-cardboard" />
-                    )}
-                  </div>
-                  <div className="sc-header">
-                    {/* Show the scenario's own category name instead of the tag field */}
-                    <span className="sc-tag">{getCategoryLabel(s.category)}</span>
-                    {s.badge && <span className="sc-badge">{s.badge}</span>}
-                  </div>
-                  <div className="sc-body">
-                    <div className="sc-title">{s.title}</div>
-                    <p className="sc-desc">{s.description}</p>
-                  </div>
-                  <div className="sc-footer">
-                    <Link href={`/simulation-library/${s.slug || s.id}`} className="btn btn-blue">
-                      View Scenario
-                    </Link>
-                  </div>
-                </article>
-              ))
-            )}
-          </div>
-        )}
-
-        {!loading && totalPages > 1 && (
-          <nav className="lib-pagination" aria-label="Simulation library pagination">
-
-            {/* Previous page */}
-            {currentPage > 1 ? (
-              <Link
-                href={getPageHref(currentPage - 1)}
-                className="lib-page-btn lib-page-arrow"
-                onClick={() => changePage(currentPage - 1)}
-                aria-label={`Previous page ${currentPage - 1}`}
-              >
-                <i className="fa-solid fa-chevron-left" />
-              </Link>
-            ) : (
-              <Link
-                href={getPageHref(1)}
-                className="lib-page-btn lib-page-arrow"
-                aria-label="Previous page"
-              >
-                <i className="fa-solid fa-chevron-left" />
-              </Link>
-            )}
-
-            {/* Page numbers */}
-            {getPageNumbers().map((page, index) =>
-              typeof page === 'string' ? (
-                <span className="lib-page-ellipsis" key={`${page}-${index}`}>
-                  …
-                </span>
+            <div
+              className="scenario-grid"
+              aria-busy={isPending}
+              style={{ opacity: isPending ? 0.55 : 1, transition: 'opacity 150ms ease' }}
+            >
+              {scenarios.length === 0 ? (
+                <div className="lib-empty">
+                  <i className="fa-solid fa-magnifying-glass" />
+                  <h3>No scenarios found</h3>
+                  <p>Try a different search term or select a different category.</p>
+                </div>
               ) : (
-                <Link
-                  key={page}
-                  href={getPageHref(page)}
-                  className={`lib-page-btn${currentPage === page ? ' active' : ''}`}
-                  onClick={() => changePage(page)}
-                  aria-current={currentPage === page ? 'page' : undefined}
-                >
-                  {page}
-                </Link>
-              )
-            )}
+                scenarios.map((s) => (
+                  <article className="scenario-card" key={s.id}>
+                    <div className="sc-img-box">
+                      {s.image ? (
+                        <img src={s.image} alt={s.title} loading="lazy" />
+                      ) : (
+                        <i className="fa-solid fa-vr-cardboard" />
+                      )}
+                    </div>
+                    <div className="sc-header">
+                      <span className="sc-tag">{getCategoryLabel(s.category)}</span>
+                      {s.badge && <span className="sc-badge">{s.badge}</span>}
+                    </div>
+                    <div className="sc-body">
+                      <div className="sc-title">{s.title}</div>
+                      <p className="sc-desc">{s.description}</p>
+                    </div>
+                    <div className="sc-footer">
+                      <Link href={`/simulation-library/${s.slug || s.id}`} prefetch={false} className="btn btn-blue">
+                        View Scenario
+                      </Link>
+                    </div>
+                  </article>
+                ))
+              )}
+            </div>
 
-            {/* Next page */}
-            {currentPage < totalPages ? (
-              <Link
-                href={getPageHref(currentPage + 1)}
-                className="lib-page-btn lib-page-arrow"
-                onClick={() => changePage(currentPage + 1)}
-                aria-label="Next page"
-              >
-                <i className="fa-solid fa-chevron-right" />
-              </Link>
-            ) : (
-              <span className="lib-page-btn lib-page-arrow" aria-disabled="true">
-                <i className="fa-solid fa-chevron-right" />
-              </span>
+            {totalPages > 1 && (
+              <nav className="lib-pagination" aria-label="Simulation library pagination">
+                {page > 1 ? (
+                  <Link
+                    href={buildHref({ ...current, page: page - 1 })}
+                    prefetch={false}
+                    className="lib-page-btn lib-page-arrow"
+                    onClick={goToPage(page - 1)}
+                    aria-label={`Previous page ${page - 1}`}
+                  >
+                    <i className="fa-solid fa-chevron-left" />
+                  </Link>
+                ) : (
+                  <span className="lib-page-btn lib-page-arrow" aria-disabled="true">
+                    <i className="fa-solid fa-chevron-left" />
+                  </span>
+                )}
+
+                {getPageNumbers().map((p, index) =>
+                  typeof p === 'string' ? (
+                    <span className="lib-page-ellipsis" key={`${p}-${index}`}>…</span>
+                  ) : (
+                    <Link
+                      key={p}
+                      href={buildHref({ ...current, page: p })}
+                      prefetch={false}
+                      className={`lib-page-btn${page === p ? ' active' : ''}`}
+                      onClick={goToPage(p)}
+                      aria-current={page === p ? 'page' : undefined}
+                    >
+                      {p}
+                    </Link>
+                  ),
+                )}
+
+                {page < totalPages ? (
+                  <Link
+                    href={buildHref({ ...current, page: page + 1 })}
+                    prefetch={false}
+                    className="lib-page-btn lib-page-arrow"
+                    onClick={goToPage(page + 1)}
+                    aria-label="Next page"
+                  >
+                    <i className="fa-solid fa-chevron-right" />
+                  </Link>
+                ) : (
+                  <span className="lib-page-btn lib-page-arrow" aria-disabled="true">
+                    <i className="fa-solid fa-chevron-right" />
+                  </span>
+                )}
+              </nav>
             )}
-          </nav>
+          </>
         )}
       </main>
     </div>

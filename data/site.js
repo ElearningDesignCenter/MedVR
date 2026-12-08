@@ -28,7 +28,6 @@ export const navLinks = [
   { label: 'Blog', href: '/blog' },
   { label: 'Partner With Us', href: '/partner-with-us' },
   { label: 'About Us', href: '/about-us' },
-  
 ];
 
 export const footerColumns = [
@@ -45,9 +44,9 @@ export const footerColumns = [
     title: 'Library',
     links: [
       { label: 'Browse All Scenarios', href: '/simulation-library' },
-      { label: 'Emergency', href: '/simulation-library#emergency' },
-      { label: 'Critical Care', href: '/simulation-library#critical-care' },
-      { label: 'Allied Health', href: '/simulation-library#allied-health' },
+      { label: 'Emergency', href: '/simulation-library?category=emergency' },
+      { label: 'Critical Care', href: '/simulation-library?category=critical-care' },
+      { label: 'Allied Health', href: '/simulation-library?category=allied-health' },
     ],
   },
   {

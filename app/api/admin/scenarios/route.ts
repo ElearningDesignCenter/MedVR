@@ -1,12 +1,23 @@
 /**
  * app/api/admin/scenarios/route.ts
+ *
+ * Display order lives in `position` (1 = first). Positions are kept contiguous:
+ *   - POST   puts the new scenario at position 1 and shifts everyone else down
+ *   - DELETE closes the gap left behind
+ *   - Moving a scenario is handled by ./reorder/route.ts
+ *   - Scenarios without a position are numbered automatically (lib/scenarios/positions.js)
+ * `id` is permanent and never renumbered.
  */
 
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth/options';
 import { getScenariosCollection } from '@/lib/mongodb/collections';
+import { ensurePositions } from '@/lib/scenarios/positions';
 import { ObjectId, type Filter, type Document } from 'mongodb';
+
+const SCENARIO_SORT = { position: 1, id: -1 } as const;
 
 type Body = Record<string, any>;
 
@@ -117,9 +128,10 @@ export async function GET(request: Request) {
     }
 
     const collection = await getScenariosCollection();
+    if (await ensurePositions(collection)) revalidateTag('scenarios', { expire: 0 });
     const skip = (page - 1) * limit;
     const [scenarios, total] = await Promise.all([
-      collection.find(filter).sort({ id: 1 }).skip(skip).limit(limit).toArray(),
+      collection.find(filter).sort(SCENARIO_SORT).skip(skip).limit(limit).toArray(),
       collection.countDocuments(filter),
     ]);
 
@@ -144,8 +156,13 @@ export async function POST(request: Request) {
     const nextId = last.length > 0 ? (last[0].id ?? 0) + 1 : 1;
     const now    = new Date();
 
-    const doc = { id: nextId, ...fields, createdAt: now, updatedAt: now, publishedAt: now };
+    // New scenarios go to the top of the list.
+    await ensurePositions(collection);
+    await collection.updateMany({ position: { $type: 'number' } }, { $inc: { position: 1 } });
+
+    const doc = { id: nextId, position: 1, ...fields, createdAt: now, updatedAt: now, publishedAt: now };
     const result = await collection.insertOne(doc);
+    revalidateTag('scenarios', { expire: 0 });
     return NextResponse.json({ success: true, id: result.insertedId }, { status: 201 });
   } catch (err) {
     return fail(err);
@@ -173,6 +190,7 @@ export async function PATCH(request: Request) {
     }
 
     await collection.updateOne({ _id: oid }, { $set: { ...fields, updatedAt: new Date() } });
+    revalidateTag('scenarios', { expire: 0 });
     return NextResponse.json({ success: true });
   } catch (err) {
     return fail(err);
@@ -188,7 +206,14 @@ export async function DELETE(request: Request) {
     }
 
     const collection = await getScenariosCollection();
-    await collection.deleteOne({ _id: new ObjectId(_id) });
+    const oid = new ObjectId(_id);
+    const doc = await collection.findOneAndDelete({ _id: oid }, { projection: { position: 1 } });
+
+    // Close the gap so positions stay 1..N.
+    if (doc && typeof doc.position === 'number') {
+      await collection.updateMany({ position: { $gt: doc.position } }, { $inc: { position: -1 } });
+    }
+    revalidateTag('scenarios', { expire: 0 });
     return NextResponse.json({ success: true });
   } catch (err) {
     return fail(err);

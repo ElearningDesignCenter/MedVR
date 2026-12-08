@@ -2,6 +2,7 @@
 // components/blog/BlogListing.jsx
 import { useState, useEffect, useRef, useCallback } from 'react';
 import BlogCard from './BlogCard';
+import Link from 'next/link';
 
 const PER_PAGE = 9;
 
@@ -72,6 +73,19 @@ export default function BlogListing({ allPosts }) {
 
   return (
     <div>
+      {/* Hidden nav with all post links — invisible to users, crawlable by search engines */}
+      <nav aria-hidden="true" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap' }}>
+        {allPosts.map((post) => {
+          const slug = getSlug(post);
+          if (!slug) return null;
+          return (
+            <Link key={post._id ?? post.id} href={`/blog/${slug}`}>
+              {post.title}
+            </Link>
+          );
+        })}
+      </nav>
+
       <p className="bg-count">
         {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
         {search    && <> matching <strong>"{search}"</strong></>}
